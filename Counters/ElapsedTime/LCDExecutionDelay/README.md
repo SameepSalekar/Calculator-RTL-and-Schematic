@@ -204,6 +204,44 @@ The waveform database contains the recorded signal
 values and transitions generated during behavioral
 simulation.
 
+### Waveform Database Compression
+
+Due to GitHub's browser upload size limitation, the
+original waveform database has been compressed using
+lossless XZ compression and divided into two segments.
+
+| File | Description |
+| --- | --- |
+| Waveform.wdb.xz.001 | First segment of the compressed waveform database. |
+| Waveform.wdb.xz.002 | Second segment of the compressed waveform database. |
+
+Both segments belong to the same waveform database
+and do not represent separate simulations.
+
+Neither segment can be opened independently in Vivado.
+Both segments are required to reconstruct the complete
+waveform database.
+
+### Waveform Database Reconstruction
+
+The original waveform database can be reconstructed
+using 7-Zip through the following procedure:
+
+1. Download Waveform.wdb.xz.001 and
+   Waveform.wdb.xz.002.
+2. Place both segments in the same directory.
+3. Extract Waveform.wdb.xz.001 using 7-Zip.
+4. Extract the resulting Waveform.wdb.xz archive.
+5. Rename the reconstructed Waveform.wdb file to
+   TextDisplayInterface_TB_behav.wdb.
+6. Open the reconstructed waveform database in Vivado.
+7. Load TextDisplayInterface_TB_behav.wcfg to restore
+   the waveform configuration.
+
+The compression and reconstruction process preserves
+the original simulation data without modification or
+loss of information.
+
 ## 9. Elaborated RTL Schematic
 
 The schematic was generated from the elaborated design
@@ -241,7 +279,8 @@ surrounding control logic.
 | TextDisplayInterface.v | Verilog RTL source containing the execution delay circuitry and LCD controller. |
 | TextDisplayInterface_TB.v | Self-checking Verilog testbench. |
 | TextDisplayInterface_TB_behav.wcfg | Vivado behavioral simulation waveform configuration. |
-| TextDisplayInterface_TB_behav.wdb | Vivado behavioral simulation waveform database. |
+| Waveform.wdb.xz.001 | First segment of the compressed behavioral simulation waveform database. |
+| Waveform.wdb.xz.002 | Second segment of the compressed behavioral simulation waveform database. |
 | schematic.sch | Elaborated RTL schematic of TextDisplayInterface. |
 
 ## 11. Development and Verification Environment
