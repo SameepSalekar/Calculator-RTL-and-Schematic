@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="TextDisplayInterface_TB_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="TextDisplayInterface_TB" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000000 ms"></ZoomStartTime>
+      <ZoomEndTime time="29.654180000 ms"></ZoomEndTime>
+      <Cursor1Time time="29.654180000 ms"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="580"></NameColumnWidth>
+      <ValueColumnWidth column_width="87"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="7" />
+   <wvobject fp_name="group77" type="group">
+      <obj_property name="label">Clk and Reset</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TextDisplayInterface_TB/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/reset" type="logic">
+         <obj_property name="ElementShortName">reset</obj_property>
+         <obj_property name="ObjectShortName">reset</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group78" type="group">
+      <obj_property name="label">LCD Control Inputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TextDisplayInterface_TB/Start" type="logic">
+         <obj_property name="ElementShortName">Start</obj_property>
+         <obj_property name="ObjectShortName">Start</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/Initialize" type="logic">
+         <obj_property name="ElementShortName">Initialize</obj_property>
+         <obj_property name="ObjectShortName">Initialize</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/RS" type="logic">
+         <obj_property name="ElementShortName">RS</obj_property>
+         <obj_property name="ObjectShortName">RS</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/DataIn" type="array">
+         <obj_property name="ElementShortName">DataIn[7:0]</obj_property>
+         <obj_property name="ObjectShortName">DataIn[7:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group80" type="group">
+      <obj_property name="label">I2C Communication</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TextDisplayInterface_TB/I2CBusy" type="logic">
+         <obj_property name="ElementShortName">I2CBusy</obj_property>
+         <obj_property name="ObjectShortName">I2CBusy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/I2CDone" type="logic">
+         <obj_property name="ElementShortName">I2CDone</obj_property>
+         <obj_property name="ObjectShortName">I2CDone</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/I2CStart" type="logic">
+         <obj_property name="ElementShortName">I2CStart</obj_property>
+         <obj_property name="ObjectShortName">I2CStart</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/I2CAcknowledgeError" type="logic">
+         <obj_property name="ElementShortName">I2CAcknowledgeError</obj_property>
+         <obj_property name="ObjectShortName">I2CAcknowledgeError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/I2CSlaveAddress" type="array">
+         <obj_property name="ElementShortName">I2CSlaveAddress[6:0]</obj_property>
+         <obj_property name="ObjectShortName">I2CSlaveAddress[6:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/I2CData" type="array">
+         <obj_property name="ElementShortName">I2CData[7:0]</obj_property>
+         <obj_property name="ObjectShortName">I2CData[7:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group79" type="group">
+      <obj_property name="label">LCD Control Outputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TextDisplayInterface_TB/Busy" type="logic">
+         <obj_property name="ElementShortName">Busy</obj_property>
+         <obj_property name="ObjectShortName">Busy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/Done" type="logic">
+         <obj_property name="ElementShortName">Done</obj_property>
+         <obj_property name="ObjectShortName">Done</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/Error" type="logic">
+         <obj_property name="ElementShortName">Error</obj_property>
+         <obj_property name="ObjectShortName">Error</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group241" type="group">
+      <obj_property name="label">Testbench Monitoring</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TextDisplayInterface_TB/InjectAcknowledgeError" type="logic">
+         <obj_property name="ElementShortName">InjectAcknowledgeError</obj_property>
+         <obj_property name="ObjectShortName">InjectAcknowledgeError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/DelayActive" type="logic">
+         <obj_property name="ElementShortName">DelayActive</obj_property>
+         <obj_property name="ObjectShortName">DelayActive</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/TransferCount" type="array">
+         <obj_property name="ElementShortName">TransferCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">TransferCount[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/DelayCount" type="array">
+         <obj_property name="ElementShortName">DelayCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">DelayCount[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/ObservedCycles" type="array">
+         <obj_property name="ElementShortName">ObservedCycles[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ObservedCycles[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/ExpectedDelay" type="array">
+         <obj_property name="ElementShortName">ExpectedDelay[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ExpectedDelay[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/ExpectedDelayCount" type="array">
+         <obj_property name="ElementShortName">ExpectedDelayCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ExpectedDelayCount[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/ExpectedDelays" type="array">
+         <obj_property name="ElementShortName">ExpectedDelays[0:15][31:0]</obj_property>
+         <obj_property name="ObjectShortName">ExpectedDelays[0:15][31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group243" type="group">
+      <obj_property name="label">Verification Results</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TextDisplayInterface_TB/PassedChecks" type="array">
+         <obj_property name="ElementShortName">PassedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PassedChecks[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/FailedChecks" type="array">
+         <obj_property name="ElementShortName">FailedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">FailedChecks[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group242" type="group">
+      <obj_property name="label">Timing Parameters</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TextDisplayInterface_TB/CLOCK_FREQUENCY" type="array">
+         <obj_property name="ElementShortName">CLOCK_FREQUENCY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_FREQUENCY[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/POWER_ON_DELAY" type="array">
+         <obj_property name="ElementShortName">POWER_ON_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">POWER_ON_DELAY[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/FIRST_WAKEUP_DELAY" type="array">
+         <obj_property name="ElementShortName">FIRST_WAKEUP_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">FIRST_WAKEUP_DELAY[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/SECOND_WAKEUP_DELAY" type="array">
+         <obj_property name="ElementShortName">SECOND_WAKEUP_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">SECOND_WAKEUP_DELAY[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/CLOCK_PERIOD" type="array">
+         <obj_property name="ElementShortName">CLOCK_PERIOD[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_PERIOD[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/SHORT_DELAY" type="array">
+         <obj_property name="ElementShortName">SHORT_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">SHORT_DELAY[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TextDisplayInterface_TB/CLEAR_DELAY" type="array">
+         <obj_property name="ElementShortName">CLEAR_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLEAR_DELAY[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
