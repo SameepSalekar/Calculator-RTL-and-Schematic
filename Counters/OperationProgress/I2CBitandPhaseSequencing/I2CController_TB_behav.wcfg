@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="I2CController_TB_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="I2CController_TB" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="380.541907 us"></ZoomStartTime>
+      <ZoomEndTime time="2,681.311908 us"></ZoomEndTime>
+      <Cursor1Time time="2,297.850241 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="580"></NameColumnWidth>
+      <ValueColumnWidth column_width="87"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="14" />
+   <wvobject fp_name="group57" type="group">
+      <obj_property name="label">Clk and Reset</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/reset" type="logic">
+         <obj_property name="ElementShortName">reset</obj_property>
+         <obj_property name="ObjectShortName">reset</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group58" type="group">
+      <obj_property name="label">I2C Control Inputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/Start" type="logic">
+         <obj_property name="ElementShortName">Start</obj_property>
+         <obj_property name="ObjectShortName">Start</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/SlaveAddress" type="array">
+         <obj_property name="ElementShortName">SlaveAddress[6:0]</obj_property>
+         <obj_property name="ObjectShortName">SlaveAddress[6:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/DataIn" type="array">
+         <obj_property name="ElementShortName">DataIn[7:0]</obj_property>
+         <obj_property name="ObjectShortName">DataIn[7:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group59" type="group">
+      <obj_property name="label">I2C Control Outputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/Busy" type="logic">
+         <obj_property name="ElementShortName">Busy</obj_property>
+         <obj_property name="ObjectShortName">Busy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/Done" type="logic">
+         <obj_property name="ElementShortName">Done</obj_property>
+         <obj_property name="ObjectShortName">Done</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/AcknowledgeError" type="logic">
+         <obj_property name="ElementShortName">AcknowledgeError</obj_property>
+         <obj_property name="ObjectShortName">AcknowledgeError</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group60" type="group">
+      <obj_property name="label">I2C Communication</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/SCL" type="logic">
+         <obj_property name="ElementShortName">SCL</obj_property>
+         <obj_property name="ObjectShortName">SCL</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/SDA" type="logic">
+         <obj_property name="ElementShortName">SDA</obj_property>
+         <obj_property name="ObjectShortName">SDA</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group64" type="group">
+      <obj_property name="label">Slave Simulation</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/SlaveDriveLow" type="logic">
+         <obj_property name="ElementShortName">SlaveDriveLow</obj_property>
+         <obj_property name="ObjectShortName">SlaveDriveLow</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/ReceivedAddress" type="array">
+         <obj_property name="ElementShortName">ReceivedAddress[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ReceivedAddress[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/ReceivedData" type="array">
+         <obj_property name="ElementShortName">ReceivedData[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ReceivedData[7:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group72" type="group">
+      <obj_property name="label">Testbench Control</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/InjectAddressNACK" type="logic">
+         <obj_property name="ElementShortName">InjectAddressNACK</obj_property>
+         <obj_property name="ObjectShortName">InjectAddressNACK</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/InjectDataNACK" type="logic">
+         <obj_property name="ElementShortName">InjectDataNACK</obj_property>
+         <obj_property name="ObjectShortName">InjectDataNACK</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/MonitoringEnabled" type="logic">
+         <obj_property name="ElementShortName">MonitoringEnabled</obj_property>
+         <obj_property name="ObjectShortName">MonitoringEnabled</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group61" type="group">
+      <obj_property name="label">Bit and Phase Sequencing</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/ClockCounter" type="array">
+         <obj_property name="ElementShortName">ClockCounter[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ClockCounter[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/ClockEnable" type="logic">
+         <obj_property name="ElementShortName">ClockEnable</obj_property>
+         <obj_property name="ObjectShortName">ClockEnable</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/PhaseCounter" type="array">
+         <obj_property name="ElementShortName">PhaseCounter[1:0]</obj_property>
+         <obj_property name="ObjectShortName">PhaseCounter[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/BitCounter" type="array">
+         <obj_property name="ElementShortName">BitCounter[2:0]</obj_property>
+         <obj_property name="ObjectShortName">BitCounter[2:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/CurrentState" type="array">
+         <obj_property name="ElementShortName">CurrentState[3:0]</obj_property>
+         <obj_property name="ObjectShortName">CurrentState[3:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group62" type="group">
+      <obj_property name="label">Data Registers</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/ShiftRegister" type="array">
+         <obj_property name="ElementShortName">ShiftRegister[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ShiftRegister[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/DataRegister" type="array">
+         <obj_property name="ElementShortName">DataRegister[7:0]</obj_property>
+         <obj_property name="ObjectShortName">DataRegister[7:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group63" type="group">
+      <obj_property name="label">Bus Control and Acknowledgment</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/SCLRelease" type="logic">
+         <obj_property name="ElementShortName">SCLRelease</obj_property>
+         <obj_property name="ObjectShortName">SCLRelease</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/SDARelease" type="logic">
+         <obj_property name="ElementShortName">SDARelease</obj_property>
+         <obj_property name="ObjectShortName">SDARelease</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/AddressAcknowledged" type="logic">
+         <obj_property name="ElementShortName">AddressAcknowledged</obj_property>
+         <obj_property name="ObjectShortName">AddressAcknowledged</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/DataAcknowledged" type="logic">
+         <obj_property name="ElementShortName">DataAcknowledged</obj_property>
+         <obj_property name="ObjectShortName">DataAcknowledged</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group73" type="group">
+      <obj_property name="label">Previous Cycle Registers</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/PreviousClockCounter" type="array">
+         <obj_property name="ElementShortName">PreviousClockCounter[7:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousClockCounter[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/PreviousPhaseCounter" type="array">
+         <obj_property name="ElementShortName">PreviousPhaseCounter[1:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousPhaseCounter[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/PreviousBitCounter" type="array">
+         <obj_property name="ElementShortName">PreviousBitCounter[2:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousBitCounter[2:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/PreviousState" type="array">
+         <obj_property name="ElementShortName">PreviousState[3:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousState[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/PreviousClockEnable" type="logic">
+         <obj_property name="ElementShortName">PreviousClockEnable</obj_property>
+         <obj_property name="ObjectShortName">PreviousClockEnable</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/PreviousDone" type="logic">
+         <obj_property name="ElementShortName">PreviousDone</obj_property>
+         <obj_property name="ObjectShortName">PreviousDone</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group74" type="group">
+      <obj_property name="label">Verification Results</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/I2CController_TB/PassedChecks" type="array">
+         <obj_property name="ElementShortName">PassedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PassedChecks[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/FailedChecks" type="array">
+         <obj_property name="ElementShortName">FailedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">FailedChecks[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group70" type="group">
+      <obj_property name="label">Testbench Monitoring</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/I2CController_TB/StartCount" type="array">
+         <obj_property name="ElementShortName">StartCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">StartCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/StopCount" type="array">
+         <obj_property name="ElementShortName">StopCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">StopCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/SCLRiseCount" type="array">
+         <obj_property name="ElementShortName">SCLRiseCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">SCLRiseCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/AddressBitCount" type="array">
+         <obj_property name="ElementShortName">AddressBitCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">AddressBitCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/DataBitCount" type="array">
+         <obj_property name="ElementShortName">DataBitCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">DataBitCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/PhaseTransitionCount" type="array">
+         <obj_property name="ElementShortName">PhaseTransitionCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PhaseTransitionCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/ClockEnableCount" type="array">
+         <obj_property name="ElementShortName">ClockEnableCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ClockEnableCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/DoneCount" type="array">
+         <obj_property name="ElementShortName">DoneCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">DoneCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group65" type="group">
+      <obj_property name="label">Timing Parameters</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/I2CController_TB/CLOCK_FREQUENCY" type="array">
+         <obj_property name="ElementShortName">CLOCK_FREQUENCY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_FREQUENCY[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/I2C_FREQUENCY" type="array">
+         <obj_property name="ElementShortName">I2C_FREQUENCY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">I2C_FREQUENCY[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/CLOCK_DIVIDER" type="array">
+         <obj_property name="ElementShortName">CLOCK_DIVIDER[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_DIVIDER[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/COUNTER_WIDTH" type="array">
+         <obj_property name="ElementShortName">COUNTER_WIDTH[31:0]</obj_property>
+         <obj_property name="ObjectShortName">COUNTER_WIDTH[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/CLOCK_PERIOD" type="array">
+         <obj_property name="ElementShortName">CLOCK_PERIOD[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_PERIOD[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group71" type="group">
+      <obj_property name="label">FSM State Definitions</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/I2CController_TB/STATE_IDLE" type="array">
+         <obj_property name="ElementShortName">STATE_IDLE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_IDLE[3:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/STATE_START" type="array">
+         <obj_property name="ElementShortName">STATE_START[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_START[3:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/STATE_SEND_ADDRESS" type="array">
+         <obj_property name="ElementShortName">STATE_SEND_ADDRESS[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_SEND_ADDRESS[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/STATE_ADDRESS_ACK" type="array">
+         <obj_property name="ElementShortName">STATE_ADDRESS_ACK[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_ADDRESS_ACK[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/STATE_SEND_DATA" type="array">
+         <obj_property name="ElementShortName">STATE_SEND_DATA[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_SEND_DATA[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/STATE_DATA_ACK" type="array">
+         <obj_property name="ElementShortName">STATE_DATA_ACK[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_DATA_ACK[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/STATE_STOP" type="array">
+         <obj_property name="ElementShortName">STATE_STOP[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_STOP[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/I2CController_TB/STATE_COMPLETE" type="array">
+         <obj_property name="ElementShortName">STATE_COMPLETE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_COMPLETE[3:0]</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
