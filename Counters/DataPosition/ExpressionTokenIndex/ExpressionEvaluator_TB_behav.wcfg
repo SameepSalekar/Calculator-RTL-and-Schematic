@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="ExpressionEvaluator_TB_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="ExpressionEvaluator_TB" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="109,439,994 ps"></ZoomStartTime>
+      <ZoomEndTime time="109,440,002 ps"></ZoomEndTime>
+      <Cursor1Time time="109,440,000 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="580"></NameColumnWidth>
+      <ValueColumnWidth column_width="87"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="13" />
+   <wvobject fp_name="group373" type="group">
+      <obj_property name="label">Clk and Reset</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/reset" type="logic">
+         <obj_property name="ElementShortName">reset</obj_property>
+         <obj_property name="ObjectShortName">reset</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Clear" type="logic">
+         <obj_property name="ElementShortName">Clear</obj_property>
+         <obj_property name="ObjectShortName">Clear</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group374" type="group">
+      <obj_property name="label">Expression Evaluation Inputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Start" type="logic">
+         <obj_property name="ElementShortName">Start</obj_property>
+         <obj_property name="ObjectShortName">Start</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/ExpressionTokens" type="array">
+         <obj_property name="ElementShortName">ExpressionTokens[159:0]</obj_property>
+         <obj_property name="ObjectShortName">ExpressionTokens[159:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TokenCount" type="array">
+         <obj_property name="ElementShortName">TokenCount[5:0]</obj_property>
+         <obj_property name="ObjectShortName">TokenCount[5:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/NumericalMode" type="array">
+         <obj_property name="ElementShortName">NumericalMode[1:0]</obj_property>
+         <obj_property name="ObjectShortName">NumericalMode[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/SignedMode" type="logic">
+         <obj_property name="ElementShortName">SignedMode</obj_property>
+         <obj_property name="ObjectShortName">SignedMode</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group375" type="group">
+      <obj_property name="label">Arithmetic Core Communication</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreStart" type="logic">
+         <obj_property name="ElementShortName">CoreStart</obj_property>
+         <obj_property name="ObjectShortName">CoreStart</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreOperation" type="array">
+         <obj_property name="ElementShortName">CoreOperation[3:0]</obj_property>
+         <obj_property name="ObjectShortName">CoreOperation[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreOperandA" type="array">
+         <obj_property name="ElementShortName">CoreOperandA[15:0]</obj_property>
+         <obj_property name="ObjectShortName">CoreOperandA[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreOperandB" type="array">
+         <obj_property name="ElementShortName">CoreOperandB[15:0]</obj_property>
+         <obj_property name="ObjectShortName">CoreOperandB[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreBusy" type="logic">
+         <obj_property name="ElementShortName">CoreBusy</obj_property>
+         <obj_property name="ObjectShortName">CoreBusy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreDone" type="logic">
+         <obj_property name="ElementShortName">CoreDone</obj_property>
+         <obj_property name="ObjectShortName">CoreDone</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreResult" type="array">
+         <obj_property name="ElementShortName">CoreResult[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CoreResult[31:0]</obj_property>
+         <obj_property name="Radix">HEXRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreResultValid" type="logic">
+         <obj_property name="ElementShortName">CoreResultValid</obj_property>
+         <obj_property name="ObjectShortName">CoreResultValid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreError" type="logic">
+         <obj_property name="ElementShortName">CoreError</obj_property>
+         <obj_property name="ObjectShortName">CoreError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreOverflow" type="logic">
+         <obj_property name="ElementShortName">CoreOverflow</obj_property>
+         <obj_property name="ObjectShortName">CoreOverflow</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreGreater" type="logic">
+         <obj_property name="ElementShortName">CoreGreater</obj_property>
+         <obj_property name="ObjectShortName">CoreGreater</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreEqual" type="logic">
+         <obj_property name="ElementShortName">CoreEqual</obj_property>
+         <obj_property name="ObjectShortName">CoreEqual</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreLesser" type="logic">
+         <obj_property name="ElementShortName">CoreLesser</obj_property>
+         <obj_property name="ObjectShortName">CoreLesser</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreUnordered" type="logic">
+         <obj_property name="ElementShortName">CoreUnordered</obj_property>
+         <obj_property name="ObjectShortName">CoreUnordered</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group408" type="group">
+      <obj_property name="label">Expression Evaluation Outputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Result" type="array">
+         <obj_property name="ElementShortName">Result[31:0]</obj_property>
+         <obj_property name="ObjectShortName">Result[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/ResultValid" type="logic">
+         <obj_property name="ElementShortName">ResultValid</obj_property>
+         <obj_property name="ObjectShortName">ResultValid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Busy" type="logic">
+         <obj_property name="ElementShortName">Busy</obj_property>
+         <obj_property name="ObjectShortName">Busy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Done" type="logic">
+         <obj_property name="ElementShortName">Done</obj_property>
+         <obj_property name="ObjectShortName">Done</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Error" type="logic">
+         <obj_property name="ElementShortName">Error</obj_property>
+         <obj_property name="ObjectShortName">Error</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/EncodingError" type="logic">
+         <obj_property name="ElementShortName">EncodingError</obj_property>
+         <obj_property name="ObjectShortName">EncodingError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Overflow" type="logic">
+         <obj_property name="ElementShortName">Overflow</obj_property>
+         <obj_property name="ObjectShortName">Overflow</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group409" type="group">
+      <obj_property name="label">Verification Results</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/PassedChecks" type="array">
+         <obj_property name="ElementShortName">PassedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PassedChecks[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/FailedChecks" type="array">
+         <obj_property name="ElementShortName">FailedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">FailedChecks[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/DoneCount" type="array">
+         <obj_property name="ElementShortName">DoneCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">DoneCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group410" type="group">
+      <obj_property name="label">Token Consumption Counters</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/IndexIncrementCount" type="array">
+         <obj_property name="ElementShortName">IndexIncrementCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">IndexIncrementCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/NegativeSignCount" type="array">
+         <obj_property name="ElementShortName">NegativeSignCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">NegativeSignCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/OperatorPushCount" type="array">
+         <obj_property name="ElementShortName">OperatorPushCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">OperatorPushCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CloseParenthesisCount" type="array">
+         <obj_property name="ElementShortName">CloseParenthesisCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CloseParenthesisCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/NumberTokenCount" type="array">
+         <obj_property name="ElementShortName">NumberTokenCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">NumberTokenCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group411" type="group">
+      <obj_property name="label">Operation Wait Cycle Counters</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/ConversionWaitCycles" type="array">
+         <obj_property name="ElementShortName">ConversionWaitCycles[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ConversionWaitCycles[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreIssueWaitCycles" type="array">
+         <obj_property name="ElementShortName">CoreIssueWaitCycles[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CoreIssueWaitCycles[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CoreWaitCycles" type="array">
+         <obj_property name="ElementShortName">CoreWaitCycles[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CoreWaitCycles[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group412" type="group">
+      <obj_property name="label">Behavioral Arithmetic Core</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/ModelCounter" type="array">
+         <obj_property name="ElementShortName">ModelCounter[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ModelCounter[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CapturedOperation" type="array">
+         <obj_property name="ElementShortName">CapturedOperation[3:0]</obj_property>
+         <obj_property name="ObjectShortName">CapturedOperation[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CapturedOperandA" type="array">
+         <obj_property name="ElementShortName">CapturedOperandA[15:0]</obj_property>
+         <obj_property name="ObjectShortName">CapturedOperandA[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CapturedOperandB" type="array">
+         <obj_property name="ElementShortName">CapturedOperandB[15:0]</obj_property>
+         <obj_property name="ObjectShortName">CapturedOperandB[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CapturedSignedMode" type="logic">
+         <obj_property name="ElementShortName">CapturedSignedMode</obj_property>
+         <obj_property name="ObjectShortName">CapturedSignedMode</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/A" type="array">
+         <obj_property name="ElementShortName">A[31:0]</obj_property>
+         <obj_property name="ObjectShortName">A[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/B" type="array">
+         <obj_property name="ElementShortName">B[31:0]</obj_property>
+         <obj_property name="ObjectShortName">B[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/ArithmeticValue" type="array">
+         <obj_property name="ElementShortName">ArithmeticValue[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ArithmeticValue[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/Root" type="array">
+         <obj_property name="ElementShortName">Root[31:0]</obj_property>
+         <obj_property name="ObjectShortName">Root[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group413" type="group">
+      <obj_property name="label">Error Injection and Core Availability</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/InjectCoreError" type="logic">
+         <obj_property name="ElementShortName">InjectCoreError</obj_property>
+         <obj_property name="ObjectShortName">InjectCoreError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/InjectCoreOverflow" type="logic">
+         <obj_property name="ElementShortName">InjectCoreOverflow</obj_property>
+         <obj_property name="ObjectShortName">InjectCoreOverflow</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/HoldCoreBusy" type="logic">
+         <obj_property name="ElementShortName">HoldCoreBusy</obj_property>
+         <obj_property name="ObjectShortName">HoldCoreBusy</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group414" type="group">
+      <obj_property name="label">Expression Token Index Monitoring</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/MonitoringEnabled" type="logic">
+         <obj_property name="ElementShortName">MonitoringEnabled</obj_property>
+         <obj_property name="ObjectShortName">MonitoringEnabled</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/PreviousTokenIndex" type="array">
+         <obj_property name="ElementShortName">PreviousTokenIndex[5:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousTokenIndex[5:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/ExpectedTokenIndex" type="array">
+         <obj_property name="ElementShortName">ExpectedTokenIndex[5:0]</obj_property>
+         <obj_property name="ObjectShortName">ExpectedTokenIndex[5:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/PreviousState" type="array">
+         <obj_property name="ElementShortName">PreviousState[3:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousState[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/PreviousDone" type="logic">
+         <obj_property name="ElementShortName">PreviousDone</obj_property>
+         <obj_property name="ObjectShortName">PreviousDone</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group415" type="group">
+      <obj_property name="label">Design and Timing Parameters</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/WIDTH" type="array">
+         <obj_property name="ElementShortName">WIDTH[31:0]</obj_property>
+         <obj_property name="ObjectShortName">WIDTH[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/FRACTIONAL_BITS" type="array">
+         <obj_property name="ElementShortName">FRACTIONAL_BITS[31:0]</obj_property>
+         <obj_property name="ObjectShortName">FRACTIONAL_BITS[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/RESULT_WIDTH" type="array">
+         <obj_property name="ElementShortName">RESULT_WIDTH[31:0]</obj_property>
+         <obj_property name="ObjectShortName">RESULT_WIDTH[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CLOCK_PERIOD" type="array">
+         <obj_property name="ElementShortName">CLOCK_PERIOD[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_PERIOD[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/CORE_DELAY" type="array">
+         <obj_property name="ElementShortName">CORE_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CORE_DELAY[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/MAX_TOKENS" type="array">
+         <obj_property name="ElementShortName">MAX_TOKENS[5:0]</obj_property>
+         <obj_property name="ObjectShortName">MAX_TOKENS[5:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/MAX_LITERAL_TOKENS" type="array">
+         <obj_property name="ElementShortName">MAX_LITERAL_TOKENS[4:0]</obj_property>
+         <obj_property name="ObjectShortName">MAX_LITERAL_TOKENS[4:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group416" type="group">
+      <obj_property name="label">State Definitions</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_IDLE" type="array">
+         <obj_property name="ElementShortName">STATE_IDLE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_IDLE[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_SCAN" type="array">
+         <obj_property name="ElementShortName">STATE_SCAN[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_SCAN[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_NUMBER" type="array">
+         <obj_property name="ElementShortName">STATE_NUMBER[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_NUMBER[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_CONVERT" type="array">
+         <obj_property name="ElementShortName">STATE_CONVERT[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_CONVERT[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_WAIT_CONVERSION" type="array">
+         <obj_property name="ElementShortName">STATE_WAIT_CONVERSION[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_WAIT_CONVERSION[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_ISSUE" type="array">
+         <obj_property name="ElementShortName">STATE_ISSUE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_ISSUE[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_WAIT_CORE" type="array">
+         <obj_property name="ElementShortName">STATE_WAIT_CORE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_WAIT_CORE[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_COMPLETE" type="array">
+         <obj_property name="ElementShortName">STATE_COMPLETE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_COMPLETE[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/STATE_ERROR" type="array">
+         <obj_property name="ElementShortName">STATE_ERROR[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_ERROR[3:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group417" type="group">
+      <obj_property name="label">Token, Operation and Numerical Mode Definitions</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_DECIMAL_POINT" type="array">
+         <obj_property name="ElementShortName">TOKEN_DECIMAL_POINT[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_DECIMAL_POINT[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_ADD" type="array">
+         <obj_property name="ElementShortName">TOKEN_ADD[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_ADD[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_SUBTRACT" type="array">
+         <obj_property name="ElementShortName">TOKEN_SUBTRACT[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_SUBTRACT[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_MULTIPLY" type="array">
+         <obj_property name="ElementShortName">TOKEN_MULTIPLY[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_MULTIPLY[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_DIVIDE" type="array">
+         <obj_property name="ElementShortName">TOKEN_DIVIDE[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_DIVIDE[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_OPEN_PAREN" type="array">
+         <obj_property name="ElementShortName">TOKEN_OPEN_PAREN[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_OPEN_PAREN[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_CLOSE_PAREN" type="array">
+         <obj_property name="ElementShortName">TOKEN_CLOSE_PAREN[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_CLOSE_PAREN[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_GREATER_THAN" type="array">
+         <obj_property name="ElementShortName">TOKEN_GREATER_THAN[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_GREATER_THAN[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_LESS_THAN" type="array">
+         <obj_property name="ElementShortName">TOKEN_LESS_THAN[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_LESS_THAN[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/TOKEN_SQUARE_ROOT" type="array">
+         <obj_property name="ElementShortName">TOKEN_SQUARE_ROOT[4:0]</obj_property>
+         <obj_property name="ObjectShortName">TOKEN_SQUARE_ROOT[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/OP_ADD" type="array">
+         <obj_property name="ElementShortName">OP_ADD[3:0]</obj_property>
+         <obj_property name="ObjectShortName">OP_ADD[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/OP_SUBTRACT" type="array">
+         <obj_property name="ElementShortName">OP_SUBTRACT[3:0]</obj_property>
+         <obj_property name="ObjectShortName">OP_SUBTRACT[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/OP_COMPARE" type="array">
+         <obj_property name="ElementShortName">OP_COMPARE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">OP_COMPARE[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/OP_MULTIPLY" type="array">
+         <obj_property name="ElementShortName">OP_MULTIPLY[3:0]</obj_property>
+         <obj_property name="ObjectShortName">OP_MULTIPLY[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/OP_DIVIDE" type="array">
+         <obj_property name="ElementShortName">OP_DIVIDE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">OP_DIVIDE[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/OP_SQUARE_ROOT" type="array">
+         <obj_property name="ElementShortName">OP_SQUARE_ROOT[3:0]</obj_property>
+         <obj_property name="ObjectShortName">OP_SQUARE_ROOT[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/MODE_INTEGER" type="array">
+         <obj_property name="ElementShortName">MODE_INTEGER[1:0]</obj_property>
+         <obj_property name="ObjectShortName">MODE_INTEGER[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/MODE_FIXED_POINT" type="array">
+         <obj_property name="ElementShortName">MODE_FIXED_POINT[1:0]</obj_property>
+         <obj_property name="ObjectShortName">MODE_FIXED_POINT[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/MODE_FP16" type="array">
+         <obj_property name="ElementShortName">MODE_FP16[1:0]</obj_property>
+         <obj_property name="ObjectShortName">MODE_FP16[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/ExpressionEvaluator_TB/MODE_RESERVED" type="array">
+         <obj_property name="ElementShortName">MODE_RESERVED[1:0]</obj_property>
+         <obj_property name="ObjectShortName">MODE_RESERVED[1:0]</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
