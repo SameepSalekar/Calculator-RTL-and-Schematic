@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="LCDTransactionCoordinator_TB_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="LCDTransactionCoordinator_TB" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="58.041270 us"></ZoomEndTime>
+      <Cursor1Time time="34.220350 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="697"></NameColumnWidth>
+      <ValueColumnWidth column_width="105"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="13" />
+   <wvobject fp_name="group1650" type="group">
+      <obj_property name="label">Clk and Reset</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/reset" type="logic">
+         <obj_property name="ElementShortName">reset</obj_property>
+         <obj_property name="ObjectShortName">reset</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1651" type="group">
+      <obj_property name="label">Arithmetic and Expression Inputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ResultIn" type="array">
+         <obj_property name="ElementShortName">ResultIn[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ResultIn[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ResultValid" type="logic">
+         <obj_property name="ElementShortName">ResultValid</obj_property>
+         <obj_property name="ObjectShortName">ResultValid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ArithmeticDone" type="logic">
+         <obj_property name="ElementShortName">ArithmeticDone</obj_property>
+         <obj_property name="ObjectShortName">ArithmeticDone</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ArithmeticError" type="logic">
+         <obj_property name="ElementShortName">ArithmeticError</obj_property>
+         <obj_property name="ObjectShortName">ArithmeticError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ExpressionRow" type="array">
+         <obj_property name="ElementShortName">ExpressionRow[159:0]</obj_property>
+         <obj_property name="ObjectShortName">ExpressionRow[159:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ExpressionUpdate" type="logic">
+         <obj_property name="ElementShortName">ExpressionUpdate</obj_property>
+         <obj_property name="ObjectShortName">ExpressionUpdate</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1652" type="group">
+      <obj_property name="label">LCD Interface Communication</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TextBusy" type="logic">
+         <obj_property name="ElementShortName">TextBusy</obj_property>
+         <obj_property name="ObjectShortName">TextBusy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TextDone" type="logic">
+         <obj_property name="ElementShortName">TextDone</obj_property>
+         <obj_property name="ObjectShortName">TextDone</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TextError" type="logic">
+         <obj_property name="ElementShortName">TextError</obj_property>
+         <obj_property name="ObjectShortName">TextError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TextStart" type="logic">
+         <obj_property name="ElementShortName">TextStart</obj_property>
+         <obj_property name="ObjectShortName">TextStart</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TextInitialize" type="logic">
+         <obj_property name="ElementShortName">TextInitialize</obj_property>
+         <obj_property name="ObjectShortName">TextInitialize</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TextRS" type="logic">
+         <obj_property name="ElementShortName">TextRS</obj_property>
+         <obj_property name="ObjectShortName">TextRS</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TextData" type="array">
+         <obj_property name="ElementShortName">TextData[7:0]</obj_property>
+         <obj_property name="ObjectShortName">TextData[7:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1653" type="group">
+      <obj_property name="label">Controller Outputs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/Busy" type="logic">
+         <obj_property name="ElementShortName">Busy</obj_property>
+         <obj_property name="ObjectShortName">Busy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/Initialized" type="logic">
+         <obj_property name="ElementShortName">Initialized</obj_property>
+         <obj_property name="ObjectShortName">Initialized</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/Done" type="logic">
+         <obj_property name="ElementShortName">Done</obj_property>
+         <obj_property name="ObjectShortName">Done</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/Error" type="logic">
+         <obj_property name="ElementShortName">Error</obj_property>
+         <obj_property name="ObjectShortName">Error</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1654" type="group">
+      <obj_property name="label">Character Index and State Sequencing</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CurrentState" type="array">
+         <obj_property name="ElementShortName">CurrentState[3:0]</obj_property>
+         <obj_property name="ObjectShortName">CurrentState[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CharacterIndex" type="array">
+         <obj_property name="ElementShortName">CharacterIndex[4:0]</obj_property>
+         <obj_property name="ObjectShortName">CharacterIndex[4:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousState" type="array">
+         <obj_property name="ElementShortName">PreviousState[3:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousState[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousCharacterIndex" type="array">
+         <obj_property name="ElementShortName">PreviousCharacterIndex[4:0]</obj_property>
+         <obj_property name="ObjectShortName">PreviousCharacterIndex[4:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1655" type="group">
+      <obj_property name="label">Active and Pending Display Registers</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ActiveResult" type="array">
+         <obj_property name="ElementShortName">ActiveResult[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ActiveResult[31:0]</obj_property>
+         <obj_property name="Radix">HEXRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PendingResult" type="array">
+         <obj_property name="ElementShortName">PendingResult[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PendingResult[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ActiveResultError" type="logic">
+         <obj_property name="ElementShortName">ActiveResultError</obj_property>
+         <obj_property name="ObjectShortName">ActiveResultError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PendingResultError" type="logic">
+         <obj_property name="ElementShortName">PendingResultError</obj_property>
+         <obj_property name="ObjectShortName">PendingResultError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PendingValid" type="logic">
+         <obj_property name="ElementShortName">PendingValid</obj_property>
+         <obj_property name="ObjectShortName">PendingValid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ActiveIsExpression" type="logic">
+         <obj_property name="ElementShortName">ActiveIsExpression</obj_property>
+         <obj_property name="ObjectShortName">ActiveIsExpression</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PendingIsExpression" type="logic">
+         <obj_property name="ElementShortName">PendingIsExpression</obj_property>
+         <obj_property name="ObjectShortName">PendingIsExpression</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ActiveExpressionRow" type="array">
+         <obj_property name="ElementShortName">ActiveExpressionRow[159:0]</obj_property>
+         <obj_property name="ObjectShortName">ActiveExpressionRow[159:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PendingExpressionRow" type="array">
+         <obj_property name="ElementShortName">PendingExpressionRow[159:0]</obj_property>
+         <obj_property name="ObjectShortName">PendingExpressionRow[159:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1656" type="group">
+      <obj_property name="label">Display Event Detection</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousArithmeticDone" type="logic">
+         <obj_property name="ElementShortName">PreviousArithmeticDone</obj_property>
+         <obj_property name="ObjectShortName">PreviousArithmeticDone</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/NewResultEvent" type="logic">
+         <obj_property name="ElementShortName">NewResultEvent</obj_property>
+         <obj_property name="ObjectShortName">NewResultEvent</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/NewDisplayEvent" type="logic">
+         <obj_property name="ElementShortName">NewDisplayEvent</obj_property>
+         <obj_property name="ObjectShortName">NewDisplayEvent</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1657" type="group">
+      <obj_property name="label">Behavioral LCD Model</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ModelState" type="array">
+         <obj_property name="ElementShortName">ModelState[1:0]</obj_property>
+         <obj_property name="ObjectShortName">ModelState[1:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CapturedInitialize" type="logic">
+         <obj_property name="ElementShortName">CapturedInitialize</obj_property>
+         <obj_property name="ObjectShortName">CapturedInitialize</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CapturedRS" type="logic">
+         <obj_property name="ElementShortName">CapturedRS</obj_property>
+         <obj_property name="ObjectShortName">CapturedRS</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CapturedData" type="array">
+         <obj_property name="ElementShortName">CapturedData[7:0]</obj_property>
+         <obj_property name="ObjectShortName">CapturedData[7:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CapturedCharacterIndex" type="array">
+         <obj_property name="ElementShortName">CapturedCharacterIndex[4:0]</obj_property>
+         <obj_property name="ObjectShortName">CapturedCharacterIndex[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ModelCounter" type="array">
+         <obj_property name="ElementShortName">ModelCounter[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ModelCounter[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1658" type="group">
+      <obj_property name="label">Error Rejection</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/InjectInitializationError" type="logic">
+         <obj_property name="ElementShortName">InjectInitializationError</obj_property>
+         <obj_property name="ObjectShortName">InjectInitializationError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/InjectAddressError" type="logic">
+         <obj_property name="ElementShortName">InjectAddressError</obj_property>
+         <obj_property name="ObjectShortName">InjectAddressError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/InjectCharacterError" type="logic">
+         <obj_property name="ElementShortName">InjectCharacterError</obj_property>
+         <obj_property name="ObjectShortName">InjectCharacterError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ErrorCharacterIndex" type="array">
+         <obj_property name="ElementShortName">ErrorCharacterIndex[4:0]</obj_property>
+         <obj_property name="ObjectShortName">ErrorCharacterIndex[4:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1659" type="group">
+      <obj_property name="label">Testbench Monitoring</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/MonitoringEnabled" type="logic">
+         <obj_property name="ElementShortName">MonitoringEnabled</obj_property>
+         <obj_property name="ObjectShortName">MonitoringEnabled</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousTextStart" type="logic">
+         <obj_property name="ElementShortName">PreviousTextStart</obj_property>
+         <obj_property name="ObjectShortName">PreviousTextStart</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousTextBusy" type="logic">
+         <obj_property name="ElementShortName">PreviousTextBusy</obj_property>
+         <obj_property name="ObjectShortName">PreviousTextBusy</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousTextDone" type="logic">
+         <obj_property name="ElementShortName">PreviousTextDone</obj_property>
+         <obj_property name="ObjectShortName">PreviousTextDone</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousTextError" type="logic">
+         <obj_property name="ElementShortName">PreviousTextError</obj_property>
+         <obj_property name="ObjectShortName">PreviousTextError</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PreviousDone" type="logic">
+         <obj_property name="ElementShortName">PreviousDone</obj_property>
+         <obj_property name="ObjectShortName">PreviousDone</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ExpectedCharacters" type="array">
+         <obj_property name="ElementShortName">ExpectedCharacters[159:0]</obj_property>
+         <obj_property name="ObjectShortName">ExpectedCharacters[159:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ReceivedCharacters" type="array">
+         <obj_property name="ElementShortName">ReceivedCharacters[159:0]</obj_property>
+         <obj_property name="ObjectShortName">ReceivedCharacters[159:0]</obj_property>
+         <obj_property name="Radix">ASCIIRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1660" type="group">
+      <obj_property name="label">Verification Results</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/PassedChecks" type="array">
+         <obj_property name="ElementShortName">PassedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PassedChecks[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/FailedChecks" type="array">
+         <obj_property name="ElementShortName">FailedChecks[31:0]</obj_property>
+         <obj_property name="ObjectShortName">FailedChecks[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/InitializationCount" type="array">
+         <obj_property name="ElementShortName">InitializationCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">InitializationCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/AddressCommandCount" type="array">
+         <obj_property name="ElementShortName">AddressCommandCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">AddressCommandCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CharacterStartCount" type="array">
+         <obj_property name="ElementShortName">CharacterStartCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CharacterStartCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CharacterCompletionCount" type="array">
+         <obj_property name="ElementShortName">CharacterCompletionCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CharacterCompletionCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/IndexIncrementCount" type="array">
+         <obj_property name="ElementShortName">IndexIncrementCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">IndexIncrementCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/TerminalCountEvents" type="array">
+         <obj_property name="ElementShortName">TerminalCountEvents[31:0]</obj_property>
+         <obj_property name="ObjectShortName">TerminalCountEvents[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/WaitBusyCycleCount" type="array">
+         <obj_property name="ElementShortName">WaitBusyCycleCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">WaitBusyCycleCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/WaitDoneCycleCount" type="array">
+         <obj_property name="ElementShortName">WaitDoneCycleCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">WaitDoneCycleCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/DoneCount" type="array">
+         <obj_property name="ElementShortName">DoneCount[31:0]</obj_property>
+         <obj_property name="ObjectShortName">DoneCount[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1661" type="group">
+      <obj_property name="label">Design and Timing Parameters</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/RESULT_WIDTH" type="array">
+         <obj_property name="ElementShortName">RESULT_WIDTH[31:0]</obj_property>
+         <obj_property name="ObjectShortName">RESULT_WIDTH[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CLOCK_FREQUENCY" type="array">
+         <obj_property name="ElementShortName">CLOCK_FREQUENCY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_FREQUENCY[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/CLOCK_PERIOD" type="array">
+         <obj_property name="ElementShortName">CLOCK_PERIOD[31:0]</obj_property>
+         <obj_property name="ObjectShortName">CLOCK_PERIOD[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/ROW_LENGTH" type="array">
+         <obj_property name="ElementShortName">ROW_LENGTH[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ROW_LENGTH[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/START_DELAY" type="array">
+         <obj_property name="ElementShortName">START_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">START_DELAY[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/EXECUTION_DELAY" type="array">
+         <obj_property name="ElementShortName">EXECUTION_DELAY[31:0]</obj_property>
+         <obj_property name="ObjectShortName">EXECUTION_DELAY[31:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1662" type="group">
+      <obj_property name="label">State Definitions</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_INIT_START" type="array">
+         <obj_property name="ElementShortName">STATE_INIT_START[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_INIT_START[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_INIT_WAIT_BUSY" type="array">
+         <obj_property name="ElementShortName">STATE_INIT_WAIT_BUSY[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_INIT_WAIT_BUSY[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_INIT_WAIT_DONE" type="array">
+         <obj_property name="ElementShortName">STATE_INIT_WAIT_DONE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_INIT_WAIT_DONE[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_IDLE" type="array">
+         <obj_property name="ElementShortName">STATE_IDLE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_IDLE[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_ADDRESS_START" type="array">
+         <obj_property name="ElementShortName">STATE_ADDRESS_START[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_ADDRESS_START[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_ADDRESS_WAIT_BUSY" type="array">
+         <obj_property name="ElementShortName">STATE_ADDRESS_WAIT_BUSY[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_ADDRESS_WAIT_BUSY[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_ADDRESS_WAIT_DONE" type="array">
+         <obj_property name="ElementShortName">STATE_ADDRESS_WAIT_DONE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_ADDRESS_WAIT_DONE[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_CHARACTER_START" type="array">
+         <obj_property name="ElementShortName">STATE_CHARACTER_START[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_CHARACTER_START[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_CHARACTER_WAIT_BUSY" type="array">
+         <obj_property name="ElementShortName">STATE_CHARACTER_WAIT_BUSY[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_CHARACTER_WAIT_BUSY[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_CHARACTER_WAIT_DONE" type="array">
+         <obj_property name="ElementShortName">STATE_CHARACTER_WAIT_DONE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_CHARACTER_WAIT_DONE[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_COMPLETE" type="array">
+         <obj_property name="ElementShortName">STATE_COMPLETE[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_COMPLETE[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/STATE_ERROR" type="array">
+         <obj_property name="ElementShortName">STATE_ERROR[3:0]</obj_property>
+         <obj_property name="ObjectShortName">STATE_ERROR[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/MODEL_IDLE" type="array">
+         <obj_property name="ElementShortName">MODEL_IDLE[1:0]</obj_property>
+         <obj_property name="ObjectShortName">MODEL_IDLE[1:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/MODEL_WAIT_BUSY" type="array">
+         <obj_property name="ElementShortName">MODEL_WAIT_BUSY[1:0]</obj_property>
+         <obj_property name="ObjectShortName">MODEL_WAIT_BUSY[1:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/LCDTransactionCoordinator_TB/MODEL_EXECUTE" type="array">
+         <obj_property name="ElementShortName">MODEL_EXECUTE[1:0]</obj_property>
+         <obj_property name="ObjectShortName">MODEL_EXECUTE[1:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
