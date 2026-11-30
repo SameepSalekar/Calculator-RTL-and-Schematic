@@ -1,0 +1,51 @@
+Time resolution is 1 ps
+TEST 1: Reset and Initialization
+TEST 2: Integer Addition
+Expression result: 00000010, Expected: 00000010
+TEST 3: Integer Subtraction
+Expression result: 00000005, Expected: 00000005
+TEST 4: Integer Multiplication
+Expression result: 0000002a, Expected: 0000002a
+TEST 5: Integer Division
+Expression result: 00000004, Expected: 00000004
+TEST 6: Operator Precedence
+Expression result: 0000000e, Expected: 0000000e
+TEST 7: Parenthesized Expression
+Expression result: 00000014, Expected: 00000014
+TEST 8: Nested Parentheses
+Expression result: 00000014, Expected: 00000014
+TEST 9: Signed Integer Arithmetic
+Expression result: 000000fb, Expected: 000000fb
+TEST 10: Square Root
+Expression result: 00000003, Expected: 00000003
+TEST 11: Greater-Than Comparison
+Expression result: 00000001, Expected: 00000001
+TEST 12: Less-Than Comparison
+Expression result: 00000000, Expected: 00000000
+TEST 13: Fixed-Point Arithmetic
+Expression result: 00000040, Expected: 00000040
+TEST 14: FP16 Arithmetic
+Expression result: 00004400, Expected: 00004400
+TEST 15: Division by Zero
+Expression result: 00000000, Expected: 00000000
+TEST 16: Integer Encoding Error
+Expression result: 00000000, Expected: 00000000
+TEST 17: Unmatched Parenthesis
+Expression result: 00000000, Expected: 00000000
+TEST 18: Expression Cancellation
+TEST 19: Expression Backspace
+Expression result: 00000010, Expected: 00000010
+TEST 20: Maximum Expression Capacity
+Expression result: 00000006, Expected: 00000006
+TEST 21: Reset Recovery
+Expression result: 00000009, Expected: 00000009
+==================================================
+PROTEUS SYSTEM INTEGRATION VERIFICATION
+==================================================
+Numbered Tests : 21
+Passed Checks  : 664
+Failed Checks  : 0
+SYSTEM INTEGRATION VERIFICATION PASSED
+==================================================
+$finish called at time : 12373560 us : File "C:/Users/yajiv/Proteus_DescriptiveStatisticsEngine_CLAMiniALU/Proteus_DescriptiveStatisticsEngine_CLAMiniALU.srcs/sim_3/new/topModule_TB.v" Line 729
+INFO: xsimkernel Simulation Memory Usage: 29300 KB (Peak: 29300 KB), Simulation CPU Usage: 16327 ms
