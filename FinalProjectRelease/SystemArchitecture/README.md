@@ -164,19 +164,19 @@ The LED indicators provide visual information concerning numerical mode selectio
 
 | Diagram | Description |
 |---|---|
-| SystemArchitecture.svg | Overall hierarchical calculator architecture |
-| Basys3_top.svg | FPGA-level peripheral interface mapping |
-| topModule.svg | Integrated system module interconnections |
-| ExpressionProcessing.svg | Expression storage, conversion, and evaluation architecture |
-| ProteusArithmeticCore.svg | Arithmetic request, execution, and result architecture |
-| IntegerDatapath.svg | Integer arithmetic engine structure |
-| FixedPointDatapath.svg | Fixed-point arithmetic engine structure |
-| FP16Datapath.svg | Floating-point arithmetic engine structure |
-| DisplayArchitecture.svg | Seven-segment, LCD, I2C, and LED architecture |
+| SystemArchitecture.png | Overall hierarchical calculator architecture |
+| Basys3_top.png | FPGA-level peripheral interface mapping |
+| topModule.png | Integrated system module interconnections |
+| ExpressionProcessing.png | Expression storage, conversion, and evaluation architecture |
+| ProteusArithmeticCore.png | Arithmetic request, execution, and result architecture |
+| IntegerDatapath.png | Integer arithmetic engine structure |
+| FixedPointDatapath.png | Fixed-point arithmetic engine structure |
+| FP16Datapath.png | Floating-point arithmetic engine structure |
+| DisplayArchitecture.png | Seven-segment, LCD, I2C, and LED architecture |
 
-The architectural diagrams are generated using PlantUML and maintained in Scalable Vector Graphics (SVG) format.
+The architectural diagrams are generated using PlantUML and maintained in Portable Network Graphics (PNG) format.
 
-The SVG format preserves diagram readability at different magnification levels without compromising image quality.
+The PNG format provides lossless image compression and preserves the visual clarity of architectural illustrations at their exported resolution.
 
 ## 9. Diagram Conventions
 
@@ -191,7 +191,12 @@ The architectural diagrams follow a consistent structural representation.
 | Solid blue connection | Principal data or interface path |
 | Dashed connection | Selected control or status path |
 | Signal label | Associated signal or interface name |
+| Interface annotation | Description of grouped signal connections |
 | Verilog-style bit range | Signal or bus width |
+
+The diagrams emphasize functional organization and principal module interconnections rather than exhaustive signal-level connectivity.
+
+Related signals may be grouped into a single architectural interface to improve readability and reduce unnecessary connection crossings.
 
 Clock, reset, and secondary status connections may be omitted from subsystem-level illustrations to preserve readability.
 
