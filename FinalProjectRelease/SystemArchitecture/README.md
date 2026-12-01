@@ -166,7 +166,6 @@ The LED indicators provide visual information concerning numerical mode selectio
 |---|---|
 | SystemArchitecture.png | Overall hierarchical calculator architecture |
 | Basys3_top.png | FPGA-level peripheral interface mapping |
-| topModule.png | Integrated system module interconnections |
 | ExpressionProcessing.png | Expression storage, conversion, and evaluation architecture |
 | ProteusArithmeticCore.png | Arithmetic request, execution, and result architecture |
 | IntegerDatapath.png | Integer arithmetic engine structure |
