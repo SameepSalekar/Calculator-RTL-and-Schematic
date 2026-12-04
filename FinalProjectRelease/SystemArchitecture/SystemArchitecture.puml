@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #152A42
+skinparam rectangleBackgroundColor #F3F7FD
+skinparam rectangleBorderColor #758DA7
+skinparam ArrowColor #526C86
+skinparam shadowing false
+skinparam linetype ortho
+title Proteus - System Architecture
+rectangle "Basys3_top" {
+ rectangle "topModule" {
+  rectangle ClockResetManager as clock
+  rectangle MatrixKeypadScanner as scan
+  rectangle KeypadDebouncer as debounce
+  rectangle UserInterfaceController as ui
+  rectangle ExpressionEvaluator as eval
+  rectangle ProteusArithmeticCore as core
+  rectangle DecimalResultFormatter as fmt
+  rectangle "Seven-segment decimal formatter\n(internal logic)" as segfmt
+  rectangle SevenSegmentDriver as seg
+  rectangle LCDTransactionCoordinator as lcd
+  rectangle TextDisplayInterface as txt
+  rectangle I2CController as i2c
+  rectangle ModeOperationIndicators as led
+ }
+}
+rectangle "Matrix keypad" as keypad
+rectangle "Four-digit display" as digits
+rectangle "LCD backpack" as panel
+rectangle "Board LEDs" as lamps
+keypad <--> scan
+scan --> debounce : key code
+debounce --> ui : key press
+ui --> eval : tokens / count / mode
+eval --> core : operation / operands
+core --> eval : result / status
+eval --> fmt : final result / comparison
+fmt --> segfmt : decimal ASCII
+segfmt --> seg : digits / masks
+seg --> digits
+fmt --> lcd : decimal ASCII / done
+ui --> lcd : expression row
+lcd <--> txt : character handshake
+txt <--> i2c : byte handshake
+i2c <--> panel
+fmt --> led : negative-result logic
+ui ..> led : mode / activity
+eval ..> led : completion / error
+led --> lamps
+note right of clock
+System clock and reset are distributed
+to sequential subsystems.
+end note
+@enduml
