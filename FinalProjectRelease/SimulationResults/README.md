@@ -1,3 +1,4 @@
+
 # System-Level Simulation Results
 
 ## 1. Overview
@@ -7,66 +8,99 @@ integrated Proteus FPGA calculator.
 
 The simulation verifies the interaction between the matrix keypad
 interface, expression-processing subsystem, arithmetic engines,
-result management, and display communication controllers.
+result management, decimal conversion and display communication
+controllers.
 
-The verification was performed using the self-checking topModule_TB
-testbench with topModule instantiated as the Device Under Test (DUT).
+The verification was performed using the self-checking
+topModule_TB testbench with topModule instantiated as the
+Device Under Test (DUT).
 
 The simulation artifacts provide a record of the functional
 verification of the integrated production RTL.
 
 ## 2. Simulation Configuration
 
-| Parameter | Configuration |
+| **Parameter** | **Configuration** |
 |---|---|
 | Simulation environment | Vivado XSim |
+| Vivado version | 2026.1 |
 | Simulation type | Behavioral |
 | Device Under Test | topModule |
 | Simulation top | topModule_TB |
 | Simulation clock frequency | 1 MHz |
 | Simulation clock period | 1000 ns |
 | Simulation resolution | 1 ps |
-| Simulated duration | 12.373560 seconds |
-| Numbered test scenarios | 21 |
+| Production clock frequency | 100 MHz |
+| Simulated duration | 26.363876 seconds |
+| Numbered test scenarios | 40 |
 
 The simulation operates at a reduced clock frequency to decrease
 the number of simulated clock cycles required for keypad scanning,
-debouncing, LCD initialization, and peripheral communication.
+debouncing, LCD initialization and peripheral communication.
 
-The intended production operating frequency remains 100 MHz.
+The production operating frequency remains 100 MHz.
 
 ## 3. Functional Verification Results
 
-The system-level behavioral regression completed successfully
+The final system-level behavioral regression completed successfully
 with zero failed verification checks.
 
-| Verification metric | Result |
+| **Verification metric** | **Result** |
 |---|---:|
-| Numbered test scenarios | 21 |
-| Passed verification checks | 664 |
+| Numbered test scenarios | 40 |
+| Passed verification checks | 2,097 |
 | Failed verification checks | 0 |
-| Total verification checks | 664 |
+| Total verification checks | 2,097 |
 | Check success rate | 100% |
-| Regression status | PASSED |
+| Regression status | **PASSED** |
 
 The final simulation console reported:
 
-    ==================================================
-    PROTEUS SYSTEM INTEGRATION VERIFICATION
-    ==================================================
-    Numbered Tests : 21
-    Passed Checks  : 664
-    Failed Checks  : 0
-    SYSTEM INTEGRATION VERIFICATION PASSED
-    ==================================================
+```
+==================================================
+PROTEUS SYSTEM INTEGRATION VERIFICATION
+==================================================
+Numbered Tests : 40
+Passed Checks  : 2097
+Failed Checks  : 0
+Total Checks   : 2097
+SYSTEM INTEGRATION VERIFICATION PASSED
+==================================================
+```
 
 The reported success rate represents the proportion of executed
 verification checks that passed rather than exhaustive functional
 coverage of the complete design.
 
+### 3.1 Regression Evolution
+
+| **Verification metric** | **Previous regression** | **Final regression** |
+|---|---:|---:|
+| Numbered test scenarios | 21 | 40 |
+| Passed verification checks | 664 | 2,097 |
+| Failed verification checks | 0 | 0 |
+| Total verification checks | 664 | 2,097 |
+| Check success rate | 100% | 100% |
+| Simulated duration | 12.373560 s | 26.363876 s |
+
+| **Improvement metric** | **Result** |
+|---|---:|
+| Additional test scenarios | 19 |
+| Additional passing checks | 1,433 |
+| Increase in scenario count | 90.48% |
+| Increase in verification check count | 215.81% |
+| Relative verification check count | 3.16× |
+
+The expanded regression retains the original arithmetic and
+expression-processing scenarios while introducing additional
+verification of decimal result conversion, display formatting,
+comparison classification and consecutive result transactions.
+
 ## 4. Verification Scenarios
 
-| Test | Verification scenario | Status |
+### 4.1 Core System Integration Scenarios
+
+| **Test** | **Verification scenario** | **Status** |
 |---:|---|---|
 | 1 | Reset and initialization | PASS |
 | 2 | Integer addition | PASS |
@@ -90,120 +124,329 @@ coverage of the complete design.
 | 20 | Maximum expression capacity | PASS |
 | 21 | Reset recovery | PASS |
 
+### 4.2 Extended Verification Scenarios
+
+The remaining 19 scenarios extend the verification of numerical
+representations and result presentation.
+
+The extended verification includes:
+
+- Three-digit integer results.
+- Negative integer magnitudes.
+- Positive and negative fixed-point fractions.
+- Fractional display capacity.
+- Positive and negative FP16 fractions.
+- FP16 sequential multiplication.
+- FP16 division.
+- Fixed-point comparison results.
+- FP16 comparison results.
+- Four-digit numerical results.
+- Negative three-digit and four-digit magnitudes.
+- Seven-segment integer capacity limitations.
+- Zero result presentation.
+- Consecutive negative and positive results.
+
+All extended scenarios completed without failed verification
+checks.
+
+The original simulation log preserves the numbered scenario
+headings and their associated verification output.
+
 ## 5. Numerical Result Verification
 
-The following table records the observed and expected arithmetic
-results reported by the system-level simulation.
+The simulation verifies arithmetic results according to their
+native binary representations.
 
-All result values are represented in hexadecimal.
+The following table records representative numerical results
+from the system-level regression.
 
-| Test | Verification scenario | Observed result | Expected result |
-|---:|---|---|---|
-| 2 | Integer addition | 00000010 | 00000010 |
-| 3 | Integer subtraction | 00000005 | 00000005 |
-| 4 | Integer multiplication | 0000002A | 0000002A |
-| 5 | Integer division | 00000004 | 00000004 |
-| 6 | Operator precedence | 0000000E | 0000000E |
-| 7 | Parenthesized expression | 00000014 | 00000014 |
-| 8 | Nested parentheses | 00000014 | 00000014 |
-| 9 | Signed integer arithmetic | 000000FB | 000000FB |
-| 10 | Square root | 00000003 | 00000003 |
-| 11 | Greater-than comparison | 00000001 | 00000001 |
-| 12 | Less-than comparison | 00000000 | 00000000 |
-| 13 | Fixed-point arithmetic | 00000040 | 00000040 |
-| 14 | FP16 arithmetic | 00004400 | 00004400 |
-| 15 | Division by zero | 00000000 | 00000000 |
-| 16 | Integer encoding error | 00000000 | 00000000 |
-| 17 | Unmatched parenthesis | 00000000 | 00000000 |
-| 19 | Expression backspace | 00000010 | 00000010 |
-| 20 | Maximum expression capacity | 00000006 | 00000006 |
-| 21 | Reset recovery | 00000009 | 00000009 |
-
-All reported arithmetic results match their expected values.
+| **Verification scenario** | **Observed result (hexadecimal)** | **Expected result (hexadecimal)** |
+|---|---|---|
+| Integer addition | 00000010 | 00000010 |
+| Integer subtraction | 00000005 | 00000005 |
+| Integer multiplication | 0000002A | 0000002A |
+| Integer division | 00000004 | 00000004 |
+| Operator precedence | 0000000E | 0000000E |
+| Parenthesized expression | 00000014 | 00000014 |
+| Nested parentheses | 00000014 | 00000014 |
+| Signed integer arithmetic | 000000FB | 000000FB |
+| Integer square root | 00000003 | 00000003 |
+| Greater-than comparison | 00000001 | 00000001 |
+| Less-than comparison | 00000000 | 00000000 |
+| Fixed-point arithmetic | 00000040 | 00000040 |
+| FP16 arithmetic | 00004400 | 00004400 |
+| Maximum expression capacity | 00000006 | 00000006 |
+| Reset recovery | 00000009 | 00000009 |
 
 For error-handling scenarios, the numerical result alone does
-not establish successful verification. The corresponding
-error and result-valid signals must also satisfy the testbench
-verification conditions.
+not establish successful verification.
+
+The corresponding error and result-valid signals must also
+satisfy the testbench verification conditions.
 
 ### 5.1 Numerical Representations
 
-| Numerical representation | Mathematical result | Encoded result |
+| **Numerical representation** | **Mathematical result** | **Encoded result (hexadecimal)** |
 |---|---:|---|
-| Unsigned integer | 16 | 0x00000010 |
-| Signed integer | -5 | 0x000000FB |
-| Fixed-point | 4.0 | 0x00000040 |
-| IEEE 754 binary16 | 4.0 | 0x00004400 |
+| Unsigned integer | 16 | 00000010 |
+| Signed integer | -5 | 000000FB |
+| Fixed-point | 4 | 00000040 |
+| IEEE 754 binary16 | 4 | 00004400 |
 
 The signed integer result uses the eight-bit two's complement
 representation of negative five.
 
-The fixed-point result represents 4.0 using four fractional bits,
+The fixed-point result represents 4 using four fractional bits,
 producing an encoded integer value of 64.
 
-The floating-point result represents 4.0 using the IEEE 754
+The floating-point result represents 4 using the IEEE 754
 binary16 encoding.
 
-## 6. Maximum Expression Capacity
+## 6. Decimal Result Verification
 
-The maximum-capacity verification scenario exercises the complete
-32-token expression storage and evaluation path.
+The expanded simulation verifies both native arithmetic results
+and their corresponding decimal ASCII representations.
+
+The production DecimalResultFormatter generates a 96-bit
+character buffer containing twelve ASCII character positions.
+
+### 6.1 Verified Decimal Representations
+
+| **Numerical representation** | **Native result (hexadecimal)** | **Decimal result** |
+|---|---|---:|
+| Unsigned integer | 0000007B | 123 |
+| Signed integer | 00000085 | -123 |
+| Fixed-point | 00000024 | 2.25 |
+| Signed fixed-point | 000000DC | -2.25 |
+| Fixed-point | 00000001 | 0.0625 |
+| FP16 | 00004080 | 2.25 |
+| FP16 | 0000C080 | -2.25 |
+| FP16 | 00004380 | 3.75 |
+| FP16 | 00003E00 | 1.5 |
+| FP16 | 000064D2 | 1234 |
+| FP16 | 0000E1FC | -766 |
+| FP16 | 000070E2 | 10000 |
+| FP16 | 0000E4D2 | -1234 |
+
+The verification checks the generated decimal characters
+against independently constructed expected ASCII buffers.
+
+### 6.2 Comparison Result Verification
+
+Comparison results are presented as Boolean values independently
+of the selected numerical representation.
+
+| **Numerical mode** | **Comparison outcome** | **Decimal result** |
+|---|---|---:|
+| Integer | True | 1 |
+| Integer | False | 0 |
+| Fixed-point | True | 1 |
+| Fixed-point | False | 0 |
+| FP16 | True | 1 |
+| FP16 | False | 0 |
+
+The comparison classification prevents Boolean true from being
+interpreted as a fixed-point fraction or a floating-point
+subnormal value.
+
+## 7. Display Verification
+
+### 7.1 LCD Result Presentation
+
+The testbench captures result characters accepted by the
+production LCD text interface.
+
+The expected result row consists of an eight-character prefix
+followed by the twelve-character decimal result buffer.
+
+Representative result rows include:
+
+| **Decimal result** | **LCD result row** |
+|---:|---|
+| 123 | RESULT: 123 |
+| -123 | RESULT: -123 |
+| 2.25 | RESULT: 2.25 |
+| -2.25 | RESULT: -2.25 |
+| 0.0625 | RESULT: 0.0625 |
+| 1234 | RESULT: 1234 |
+| -1234 | RESULT: -1234 |
+| Arithmetic error | RESULT: ERROR |
+
+Trailing padding spaces are omitted from these examples.
+
+The simulation verifies character ordering, numerical content,
+negative signs, decimal points and result transaction counts.
+
+### 7.2 Seven-Segment Formatting
+
+The simulation verifies the internal formatted digit values,
+decimal-point masks and digit-enable masks supplied to the
+production seven-segment driver.
+
+| **Decimal result** | **LCD presentation** | **Seven-segment presentation** | **LED15** |
+|---|---|---:|---:|
+| 16 | 16 | 16 | 0 |
+| -5 | -5 | 5 | 1 |
+| 123 | 123 | 123 | 0 |
+| -123 | -123 | 123 | 1 |
+| 2.25 | 2.25 | 2.25 | 0 |
+| -2.25 | -2.25 | 2.25 | 1 |
+| 0.0625 | 0.0625 | 0.062 | 0 |
+| 3.75 | 3.75 | 3.75 | 0 |
+| 1.5 | 1.5 | 1.5 | 0 |
+| 1234 | 1234 | 1234 | 0 |
+| -766 | -766 | 766 | 1 |
+| 10000 | 10000 | EEEE | 0 |
+| -1234 | -1234 | 1234 | 1 |
+| 0 | 0 | 0 | 0 |
+| ERROR | ERROR | EEEE | 0 |
+
+The seven-segment display presents negative results as numerical
+magnitudes without consuming a digit position for the sign.
+
+LED15 communicates the negative sign while the LCD preserves
+the complete supported decimal representation.
+
+### 7.3 Display Capacity Verification
+
+| **Verification condition** | **Expected behavior** |
+|---|---|
+| Fractional digit capacity exceeded | Excess fractional digits are truncated |
+| Integer digit capacity exceeded | Seven-segment error pattern EEEE |
+| Negative numerical result | LED15 asserted |
+| Nonnegative numerical result | LED15 deasserted |
+| Arithmetic error | Error presentation |
+
+Display capacity limitations do not modify the native arithmetic
+result.
+
+### 7.4 Consecutive Result Verification
+
+The final regression scenario verifies consecutive negative
+and positive results without resetting the Device Under Test
+between calculations.
+
+| **Verification condition** | **First result** | **Second result** |
+|---|---|---|
+| Native result (hexadecimal) | 00000085 | 00000005 |
+| Decimal result | -123 | 5 |
+| Seven-segment data (hexadecimal) | 0123 | 0005 |
+| Decimal-point mask (binary) | 0000 | 0000 |
+| Digit-enable mask (binary) | 0111 | 0001 |
+| LED15 | 1 | 0 |
+
+The simulation confirms that the negative-result indication
+is cleared when the subsequent positive result is presented.
+
+## 8. Maximum Expression Capacity
+
+The maximum-capacity verification scenario exercises the
+complete 32-token expression storage and evaluation path.
 
 The tested expression is:
 
-    (000000000001+000000000002)+0003
+**(000000000001+000000000002)+0003**
 
-The leading zeros increase the expression length without changing
-the mathematical values of the operands.
+The leading zeros increase the expression length without
+changing the mathematical values of the operands.
 
 The expression is mathematically equivalent to:
 
-    (1 + 2) + 3 = 6
+**(1 + 2) + 3 = 6**
 
-| Parameter | Value |
+| **Parameter** | **Value** |
 |---|---|
 | Expression token count | 32 |
 | Expression token width | 5 bits |
 | Expression storage width | 160 bits |
-| Expected arithmetic result | 0x00000006 |
-| Observed arithmetic result | 0x00000006 |
+| Expected arithmetic result (hexadecimal) | 00000006 |
+| Observed arithmetic result (hexadecimal) | 00000006 |
 | Verification status | PASS |
 
-The successful execution of this scenario verifies the interaction
-between expression storage, token retrieval, numerical literal
-conversion, operator sequencing, and arithmetic execution at the
-maximum supported expression capacity.
+The successful execution of this scenario verifies the
+interaction between expression storage, token retrieval,
+numerical literal conversion, operator sequencing and
+arithmetic execution at the maximum supported expression
+capacity.
 
-## 7. Expression Token Addressing
+## 9. Expression Token Addressing
 
-The bit offset associated with an expression token is calculated
-according to the following relationship:
+The bit offset associated with an expression token is
+calculated according to the following relationship:
 
-    TokenBitOffset = TokenIndex * 5
+**Token Bit Offset = Token Index × 5**
 
-For a 32-token expression, the final token begins at bit position
-155 within the 160-bit expression buffer.
+For a 32-token expression, the final token begins at bit
+position 155 within the 160-bit expression buffer.
 
-An eight-bit address calculation is therefore required to represent
-the complete range of valid token offsets.
+An eight-bit address calculation is therefore required
+to represent the complete range of valid token offsets.
 
-The production expression storage and retrieval logic incorporates
-explicitly widened token-address calculations to prevent address
-truncation.
+| **Token index** | **Starting bit** | **Ending bit** |
+|---:|---:|---:|
+| 0 | 0 | 4 |
+| 1 | 5 | 9 |
+| 12 | 60 | 64 |
+| 13 | 65 | 69 |
+| 20 | 100 | 104 |
+| 30 | 150 | 154 |
+| 31 | 155 | 159 |
+
+The production expression storage and retrieval logic
+incorporates explicitly widened token-address calculations
+to prevent address truncation.
 
 The maximum-capacity regression scenario provides system-level
 verification of the corrected expression-processing path.
 
-## 8. Simulation Waveform Configuration
+## 10. Simulation Execution Statistics
 
-The waveform configuration is maintained in:
+The final simulation log records the following execution
+statistics.
 
-    topModule_TB_behav.wcfg
+| **Simulation metric** | **Result** |
+|---|---:|
+| Simulation completion time | 26,363,876 µs |
+| Simulated duration | 26.363876 s |
+| Simulator CPU usage | 62,734 ms |
+| Simulator CPU time | 62.734 s |
+| Reported simulation memory usage | 29,924 KB |
+| Reported peak simulation memory usage | 29,924 KB |
+| Termination mechanism | $finish |
 
-The configuration defines the selected simulation signals and
-their presentation within the Vivado waveform viewer.
+### 10.1 Simulation Execution Comparison
 
-The recorded signals provide visibility into:
+| **Metric** | **Previous regression** | **Final regression** |
+|---|---:|---:|
+| Simulated duration | 12.373560 s | 26.363876 s |
+| Simulator CPU time | 16.327 s | 62.734 s |
+| Reported peak simulation memory usage | 29,300 KB | 29,924 KB |
+
+The simulated duration represents elapsed time within the
+behavioral simulation.
+
+Simulator CPU time represents the CPU usage reported by
+the XSim simulation kernel.
+
+These values do not represent the execution latency of the
+physical calculator operating at 100 MHz.
+
+## 11. Simulation Waveform Configuration
+
+The waveform configuration is maintained in
+**topModule_TB_behav.wcfg**.
+
+The configuration defines the selected simulation signals
+and their presentation within the Vivado waveform viewer.
+
+| **Property** | **Value** |
+|---|---|
+| Configuration format | Vivado WCFG |
+| Configuration file size | 16,929 bytes |
+| Associated waveform database | topModule_TB_behav.wdb |
+
+The configuration provides visibility into selected system
+signals associated with:
 
 - Clock and reset behavior.
 - Matrix keypad interactions.
@@ -217,33 +460,66 @@ The recorded signals provide visibility into:
 - Verification counters.
 - Design and timing parameters.
 
+Additional recorded signals can be selected from the
+simulation hierarchy when inspecting the waveform database.
+
 The waveform configuration complements the waveform database
-by preserving the presentation of the recorded simulation data.
+by preserving the presentation of selected simulation data.
 
-## 9. Simulation Waveform Database
+## 12. Simulation Waveform Database
 
-The original Vivado waveform database is:
+The original Vivado waveform database is
+**topModule_TB_behav.wdb**.
 
-    topModule_TB_behav.wdb
+### 12.1 Waveform Database Properties
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
-| Original file size | 145,705,555 bytes |
-| Approximate original size | 138.96 MiB |
+| Original file size | 308,578,308 bytes |
+| Approximate original size | 294.28 MiB |
 | Database format | Vivado WDB |
 | Associated configuration | topModule_TB_behav.wcfg |
+| Numbered test scenarios | 40 |
+| Simulated duration | 26.363876 seconds |
 
 The waveform database contains the recorded signal transitions
-generated during the system-level behavioral simulation.
+generated during the final system-level behavioral simulation.
 
-Because the original database exceeds the GitHub browser upload
-limit, it is intended to be distributed using lossless compression
-and numbered archive volumes.
+### 12.2 Waveform Database Evolution
 
-All archive volumes must be retained to reconstruct the complete
-waveform database.
+| **Property** | **Previous database** | **Final database** |
+|---|---:|---:|
+| Original file size | 145,705,555 bytes | 308,578,308 bytes |
+| Approximate size | 138.96 MiB | 294.28 MiB |
+| Test scenarios | 21 | 40 |
+| Verification checks | 664 | 2,097 |
 
-### 9.1 Database Reconstruction
+The expanded regression produces a larger waveform database
+due to the increased number of verification scenarios and
+longer simulated duration.
+
+### 12.3 Archive Distribution
+
+The original waveform database exceeds the GitHub browser
+upload limit.
+
+The database is therefore intended to be distributed using
+lossless compression and numbered archive volumes.
+
+| **Archive volume** | **Naming convention** |
+|---|---|
+| First volume | topModule_TB_behav.7z.001 |
+| Second volume | topModule_TB_behav.7z.002 |
+| Third volume, if required | topModule_TB_behav.7z.003 |
+| Subsequent volumes | Sequentially numbered |
+
+The complete set of archive volumes must be retained to
+reconstruct the original waveform database.
+
+The archive volumes are not independently usable waveform
+databases.
+
+### 12.4 Database Reconstruction
 
 1. Obtain every numbered archive volume.
 2. Place all archive volumes within the same directory.
@@ -252,79 +528,175 @@ waveform database.
 5. Extract the original waveform database.
 6. Confirm that the reconstructed database is named
    topModule_TB_behav.wdb.
-7. Open the reconstructed database within Vivado.
-8. Load the associated waveform configuration.
+7. Confirm that the extracted file size is 308,578,308 bytes.
+8. Open the reconstructed waveform database within Vivado.
+9. Load the associated waveform configuration.
 
 The waveform database contains the recorded simulation data,
 while the waveform configuration defines its presentation.
 
-## 10. Original Simulation Output
+## 13. Original Simulation Output
 
-The original Vivado XSim console output is preserved in:
+The original Vivado XSim console output is preserved in
+**simulate.log**.
 
-    simulate.log
+| **Property** | **Value** |
+|---|---|
+| File size | 9,386 bytes |
+| Simulation environment | Vivado XSim |
+| Numbered test scenarios | 40 |
+| Verification checks | 2,097 |
+| Failed checks | 0 |
 
 The simulation log contains:
 
 - Numbered verification scenarios.
 - Observed arithmetic results.
 - Expected arithmetic results.
+- Decimal ASCII result representations.
+- Seven-segment packed digit values.
+- Decimal-point masks.
+- Digit-enable masks.
+- LED15 negative-result status.
 - Final verification counters.
 - Simulation termination information.
 - Simulator memory and CPU usage information.
 
-A separate engineering summary is maintained in:
+A separate engineering summary is maintained in
+**RegressionSummary.txt**.
 
-    RegressionSummary.txt
+The original simulation log remains the primary record
+of the reported regression results.
 
-The original simulation log remains the primary record of
-the reported regression results.
+The engineering summary organizes the reported verification
+results into a more accessible technical reference.
 
-## 11. Verification Scope and Limitations
+## 14. Simulation Reproduction
+
+The system-level behavioral regression can be reproduced
+using the production RTL and the corresponding self-checking
+testbench.
+
+| **Project setting** | **Configuration** |
+|---|---|
+| FPGA device | xc7a35tcpg236-1 |
+| Production design files | 62 Verilog files |
+| Shared header files | 2 Verilog headers |
+| Synthesis top | Basys3_top |
+| Simulation source | topModule_TB.v |
+| Simulation top | topModule_TB |
+| Simulation type | Behavioral |
+
+### 14.1 Execution Procedure
+
+1. Create or open the Vivado project.
+2. Import the production Verilog design files.
+3. Import the shared Verilog header files.
+4. Configure the required header include paths.
+5. Import topModule_TB.v as a simulation source.
+6. Set topModule_TB as the simulation top.
+7. Launch behavioral simulation.
+8. Execute the following command in the Tcl console:
+
+   ```tcl
+   run all
+   ```
+
+9. Inspect the final simulation output.
+10. Confirm that all 40 scenarios completed.
+11. Confirm that 2,097 verification checks passed.
+12. Confirm that the failed-check count is zero.
+13. Save the simulation waveform configuration.
+14. Preserve the generated waveform database and simulation log.
+
+Simulator CPU usage, memory usage and waveform database size
+may vary with the execution environment and signal recording
+configuration.
+
+## 15. Verification Scope and Limitations
 
 The simulation establishes behavioral correctness for the
 executed system-level verification scenarios.
+
+The regression verifies:
+
+- Integrated keypad and expression-processing behavior.
+- Native arithmetic result representations.
+- Arithmetic error and encoding error handling.
+- Decimal result conversion.
+- Comparison result classification.
+- LCD character transactions.
+- Internal seven-segment formatting.
+- Negative-result indication.
+- Consecutive result transactions.
 
 The regression does not independently establish:
 
 - Exhaustive arithmetic correctness.
 - Complete IEEE 754 compliance.
+- Exhaustive decimal conversion coverage.
 - Independent I2C protocol compliance.
 - Physical LCD operation.
-- Physical seven-segment display operation.
+- Independent verification of every seven-segment output waveform.
 - Post-implementation functional equivalence.
-- Setup and hold timing closure at 100 MHz.
 - Physical FPGA operation.
 
 The testbench directly instantiates topModule rather than
 the FPGA-level Basys3_top module.
 
-Final board constraint verification, physical implementation,
-bitstream generation, and hardware validation remain separate
-engineering milestones.
+The behavioral simulation operates at 1 MHz.
 
-## 12. Directory Contents
+Production timing closure at 100 MHz is established separately
+through the routed implementation reports.
 
-| File | Description |
+Physical FPGA board validation remains a separate engineering
+milestone.
+
+## 16. Directory Contents
+
+| **File** | **Description** |
 |---|---|
 | README.md | System-level simulation documentation |
 | RegressionSummary.txt | Structured regression summary |
 | simulate.log | Original Vivado XSim simulation output |
 | topModule_TB_behav.wcfg | Simulation waveform configuration |
-| Compressed WDB archive volumes | Recorded simulation waveform database |
+| topModule_TB_behav.7z.* | Numbered waveform database archive volumes |
 
 The corresponding production RTL and self-checking testbench
 are maintained separately within the final project release.
 
-## 13. Development and Verification Environment
+## 17. Development and Verification Environment
 
-| Component | Configuration |
+| **Component** | **Configuration** |
 |---|---|
 | Hardware description language | Verilog HDL |
 | Development environment | Vivado 2026.1 |
 | Simulator | Vivado XSim |
-| Target FPGA family | Xilinx Artix-7 |
+| Target FPGA family | AMD Xilinx Artix-7 |
 | Target FPGA device | xc7a35tcpg236-1 |
 | Target development board | Digilent Basys 3 |
 | Waveform database format | WDB |
 | Waveform configuration format | WCFG |
+| Waveform archive format | 7-Zip |
+
+## 18. Final Verification Status
+
+| **Verification milestone** | **Status** |
+|---|---|
+| Integrated behavioral simulation | Complete |
+| Original system integration scenarios | Passed |
+| Extended numerical verification | Passed |
+| Decimal result verification | Passed |
+| LCD character transaction verification | Passed |
+| Seven-segment formatting verification | Passed |
+| LED15 negative-result verification | Passed |
+| Maximum expression capacity verification | Passed |
+| Consecutive result verification | Passed |
+| Total verification checks | 2,097 |
+| Failed verification checks | 0 |
+| Regression status | **PASSED** |
+| Production timing closure at 100 MHz | Achieved separately |
+| Physical FPGA board validation | Pending |
+
+The simulation artifacts preserve the functional verification
+record of the final integrated Proteus production architecture.
