@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #152A42
+skinparam rectangleBackgroundColor #F3F7FD
+skinparam rectangleBorderColor #758DA7
+skinparam ArrowColor #526C86
+skinparam shadowing false
+skinparam linetype ortho
+title Proteus - Display Architecture
+rectangle "ExpressionEvaluator" as eval
+rectangle "Latched numerical mode\nand signed mode" as mode
+rectangle "UserInterfaceController" as ui
+rectangle "topModule display subsystem" {
+ rectangle DecimalResultFormatter as fmt
+ rectangle "Seven-segment decimal formatter\nDISPLAY_IDLE / SCAN / COMPLETE" as sf
+ rectangle SevenSegmentDriver as sd
+ rectangle LCDTransactionCoordinator as lcd
+ rectangle TextDisplayInterface as text
+ rectangle I2CController as i2c
+ rectangle "NegativeResultIndicator\nvalid and first ASCII byte is minus" as neg
+ rectangle ModeOperationIndicators as led
+}
+rectangle "Four-digit seven-segment display" as digits
+rectangle "20-character LCD row" as panel
+rectangle "LED15 and status LEDs" as lamps
+eval --> fmt : ArithmeticResult [31:0]\nResultIsComparison / error
+mode --> fmt
+fmt --> sf : DecimalResultText [95:0]\nDecimalConversionDone
+sf --> sd : FormattedDisplayData [15:0]\nDecimalPoints / DigitEnable [3:0]
+sd --> digits : segments / anodes / point
+fmt --> lcd : DecimalText [95:0]\nDecimalConversionDone
+ui --> lcd : ExpressionRow / ExpressionUpdate
+lcd <--> text : TextStart / RS / Data\nBusy / Done / Error
+text <--> i2c : I2C byte transaction
+i2c <--> panel : SCL / SDA
+fmt --> neg : ASCII text / valid
+neg --> led : NegativeIndicator
+led --> lamps
+note right of sf
+Leading minus omitted.
+Excess fractional digits truncated.
+Unsupported format: EEEE.
+end note
+@enduml
