@@ -46,10 +46,10 @@ The expanded regression adds decimal presentation, negative results, fractional 
 | Post-placement LUTs | 6619 / 20800 (31.82%) |
 | Post-placement registers | 3695 / 41600 (8.88%) |
 
-The behavioral results are recorded in FinalProjectRelease/SimulationResults/RegressionSummary.txt. The December 3 implementation results are summarized in FinalProjectRelease/Reports/README.md; the original final Vivado reports have not yet replaced the November 29 baseline files in the repository. Timing closure applies to the specified constraints, not complete external I/O timing coverage.
+The behavioral results are recorded in FinalProjectRelease/SimulationResults/RegressionSummary.txt. The December 3 implementation results are summarized in FinalProjectRelease/Reports/README.md; four original final Vivado reports have been transferred; eight baseline report files still need replacement. Timing closure applies to the specified constraints, not complete external I/O timing coverage.
 
 ## Verification scope
 
 Behavioral simulation uses a 1 MHz testbench clock and checks the exercised keypad, expression, arithmetic, decimal ASCII, LCD character transactions, seven-segment formatted digits and masks, and LED15 behavior. It is not exhaustive arithmetic or IEEE 754 certification, physical I2C verification or physical segment-pin decoding. Independent repository reproduction, final bitstream verification and physical board validation remain pending.
 
-Updated PlantUML sources describe the production architecture and affected FSMs. Existing PNG exports of the affected diagrams are historical until regenerated. Standalone component development and verification records are retained.
+Updated PlantUML sources describe the production architecture and affected FSMs. Updated PNG exports have been rendered and committed; older differently named exports are historical. Standalone component development and verification records are retained.
