@@ -1,102 +1,369 @@
+
 ============================================================
-PROTEUS SYSTEM INTEGRATION VERIFICATION
+PROTEUS SYSTEM INTEGRATION REGRESSION
 ============================================================
 
-SIMULATION CONFIGURATION
+1. VERIFICATION CONFIGURATION
 ------------------------------------------------------------
-Device Under Test       : topModule
-Testbench               : topModule_TB
+
+Project                 : Proteus FPGA Calculator
+Testbench               : topModule_TB.v
+Simulation top          : topModule_TB
+Device under test       : topModule
 Simulator               : Vivado XSim
-Simulation Type         : Behavioral
-Clock Frequency         : 1 MHz
-Clock Period            : 1000 ns
-Simulation Resolution   : 1 ps
-Simulated Duration      : 12.373560 seconds
+Development environment : Vivado 2026.1
+Simulation type         : Behavioral
+Simulation frequency    : 1 MHz
+Simulation clock period : 1000 ns
+Time resolution         : 1 ps
+Target FPGA frequency   : 100 MHz
 
 
-FUNCTIONAL VERIFICATION RESULTS
+2. FINAL REGRESSION RESULTS
 ------------------------------------------------------------
-TEST 01 : Reset and Initialization          PASS
-TEST 02 : Integer Addition                  PASS
-TEST 03 : Integer Subtraction               PASS
-TEST 04 : Integer Multiplication            PASS
-TEST 05 : Integer Division                  PASS
-TEST 06 : Operator Precedence               PASS
-TEST 07 : Parenthesized Expression           PASS
-TEST 08 : Nested Parentheses                PASS
-TEST 09 : Signed Integer Arithmetic         PASS
-TEST 10 : Square Root                       PASS
-TEST 11 : Greater-Than Comparison            PASS
-TEST 12 : Less-Than Comparison               PASS
-TEST 13 : Fixed-Point Arithmetic            PASS
-TEST 14 : FP16 Arithmetic                   PASS
-TEST 15 : Division by Zero                  PASS
-TEST 16 : Integer Encoding Error            PASS
-TEST 17 : Unmatched Parenthesis             PASS
-TEST 18 : Expression Cancellation            PASS
-TEST 19 : Expression Backspace              PASS
-TEST 20 : Maximum Expression Capacity       PASS
-TEST 21 : Reset Recovery                    PASS
+
+Numbered test scenarios : 40
+Total verification checks: 2097
+Passed checks           : 2097
+Failed checks           : 0
+Success rate            : 100%
+Regression status       : PASSED
+
+Simulation completion   : 26363876 us
+Simulated duration      : 26.363876 seconds
 
 
-NUMERICAL RESULT VERIFICATION
+3. REGRESSION EVOLUTION
 ------------------------------------------------------------
-Test    Observed Result    Expected Result    Status
-02      00000010           00000010           PASS
-03      00000005           00000005           PASS
-04      0000002A           0000002A           PASS
-05      00000004           00000004           PASS
-06      0000000E           0000000E           PASS
-07      00000014           00000014           PASS
-08      00000014           00000014           PASS
-09      000000FB           000000FB           PASS
-10      00000003           00000003           PASS
-11      00000001           00000001           PASS
-12      00000000           00000000           PASS
-13      00000040           00000040           PASS
-14      00004400           00004400           PASS
-15      00000000           00000000           PASS
-16      00000000           00000000           PASS
-17      00000000           00000000           PASS
-19      00000010           00000010           PASS
-20      00000006           00000006           PASS
-21      00000009           00000009           PASS
 
-All numerical results are represented in hexadecimal.
-
-
-MAXIMUM EXPRESSION CAPACITY
+Metric                    Previous       Final
 ------------------------------------------------------------
-Expression:
-(000000000001+000000000002)+0003
-
-Expression Token Count      : 32
-Expression Storage Width    : 160 bits
-Expression Token Width      : 5 bits
-Expected Arithmetic Result  : 00000006
-Observed Arithmetic Result  : 00000006
-Verification Status         : PASS
-
-
-FINAL REGRESSION SUMMARY
+Test scenarios                  21          40
+Total checks                   664        2097
+Passed checks                  664        2097
+Failed checks                    0           0
+Success rate                  100%        100%
 ------------------------------------------------------------
-Numbered Tests              : 21
-Passed Verification Checks  : 664
-Failed Verification Checks  : 0
-Total Verification Checks   : 664
-Check Success Rate          : 100%
 
+Additional test scenarios : 19
+Additional passing checks : 1433
+Increase in check count   : 215.81%
+Relative check count      : 3.16x
+
+
+4. TEST SCENARIO RESULTS
+------------------------------------------------------------
+
+TEST 01 : Reset and Initialization                   PASS
+TEST 02 : Integer Addition                           PASS
+TEST 03 : Integer Subtraction                        PASS
+TEST 04 : Integer Multiplication                     PASS
+TEST 05 : Integer Division                           PASS
+TEST 06 : Operator Precedence                        PASS
+TEST 07 : Parenthesized Expression                   PASS
+TEST 08 : Nested Parentheses                         PASS
+TEST 09 : Signed Integer Arithmetic                  PASS
+TEST 10 : Square Root                                PASS
+TEST 11 : Greater-Than Comparison                     PASS
+TEST 12 : Less-Than Comparison                        PASS
+TEST 13 : Fixed-Point Arithmetic                     PASS
+TEST 14 : FP16 Arithmetic                            PASS
+TEST 15 : Division by Zero                           PASS
+TEST 16 : Integer Encoding Error                     PASS
+TEST 17 : Unmatched Parenthesis                       PASS
+TEST 18 : Expression Cancellation                    PASS
+TEST 19 : Expression Backspace                       PASS
+TEST 20 : Maximum Expression Capacity                PASS
+TEST 21 : Reset Recovery                             PASS
+TEST 22 : Three-Digit Unsigned Integer                PASS
+TEST 23 : Negative Integer Magnitude                 PASS
+TEST 24 : Positive Fixed-Point Fraction               PASS
+TEST 25 : Negative Fixed-Point Fraction               PASS
+TEST 26 : Fixed-Point Fractional Display Capacity     PASS
+TEST 27 : Positive FP16 Fraction                      PASS
+TEST 28 : Negative FP16 Fraction                      PASS
+TEST 29 : FP16 Sequential Multiplication              PASS
+TEST 30 : FP16 Division                              PASS
+TEST 31 : Fixed-Point Comparison True                 PASS
+TEST 32 : Fixed-Point Comparison False                PASS
+TEST 33 : FP16 Comparison True                        PASS
+TEST 34 : FP16 Comparison False                       PASS
+TEST 35 : Four-Digit FP16 Result                      PASS
+TEST 36 : Negative Three-Digit FP16 Result            PASS
+TEST 37 : Seven-Segment Integer Capacity Exceeded     PASS
+TEST 38 : Negative Four-Digit Magnitude               PASS
+TEST 39 : Zero Result Presentation                    PASS
+TEST 40 : Consecutive Negative and Positive Results   PASS
+
+
+5. VERIFIED NUMERICAL RESULTS
+------------------------------------------------------------
+
+Expression       Mode          Binary Result    Decimal
+------------------------------------------------------------
+12+4             Integer       0x00000010       16
+9-4              Integer       0x00000005       5
+6*7              Integer       0x0000002A       42
+8/2              Integer       0x00000004       4
+2+3*4            Integer       0x0000000E       14
+(2+3)*4          Integer       0x00000014       20
+((2+3)*4)        Integer       0x00000014       20
+-7+2             Signed Int    0x000000FB       -5
+sqrt(9)          Integer       0x00000003       3
+8>3              Integer       0x00000001       1
+2<1              Integer       0x00000000       0
+1.5+2.5          Fixed-Point   0x00000040       4
+1.5+2.5          FP16          0x00004400       4
+100+23           Integer       0x0000007B       123
+2-125            Signed Int    0x00000085       -123
+1.5+0.75         Fixed-Point   0x00000024       2.25
+1.5-3.75         Signed Fixed  0x000000DC       -2.25
+0.0625+0         Fixed-Point   0x00000001       0.0625
+1.5+0.75         FP16          0x00004080       2.25
+1.5-3.75         FP16          0x0000C080       -2.25
+1.5*2.5          FP16          0x00004380       3.75
+3/2              FP16          0x00003E00       1.5
+2.5>1.5          Fixed-Point   0x00000001       1
+2.5<1.5          Fixed-Point   0x00000000       0
+2.5>1.5          FP16          0x00000001       1
+2.5<1.5          FP16          0x00000000       0
+1000+234         FP16          0x000064D2       1234
+234-1000         FP16          0x0000E1FC       -766
+10000+0          FP16          0x000070E2       10000
+0-1234           FP16          0x0000E4D2       -1234
+7-7              Signed Int    0x00000000       0
+------------------------------------------------------------
+
+Binary results represent the native arithmetic encodings.
+Decimal results represent the corresponding formatted ASCII
+values.
+
+
+6. DECIMAL DISPLAY VERIFICATION
+------------------------------------------------------------
+
+Decimal Result    LCD Result      Seven-Segment    LED15
+------------------------------------------------------------
+16                16              16                 0
+-5                -5              5                  1
+123               123             123                0
+-123              -123            123                1
+2.25              2.25            2.25               0
+-2.25             -2.25           2.25               1
+0.0625            0.0625          0.062              0
+3.75              3.75            3.75               0
+1.5               1.5             1.5                0
+1234              1234            1234               0
+-766              -766            766                1
+10000             10000           EEEE               0
+-1234             -1234           1234               1
+0                 0               0                  0
+ERROR             ERROR           EEEE               0
+------------------------------------------------------------
+
+The LCD character interface preserves the negative sign
+and supported fractional digits.
+
+The seven-segment formatting logic presents the numerical
+magnitude without consuming a digit position for the sign.
+
+LED15 indicates a negative numerical result.
+
+LED1 remains assigned to fixed-point mode indication.
+
+Results exceeding the available integer digit capacity
+produce the seven-segment error pattern EEEE.
+
+Fractional digits exceeding the available seven-segment
+display capacity are truncated.
+
+
+7. SEVEN-SEGMENT FORMATTING VERIFICATION
+------------------------------------------------------------
+
+Decimal       Packed       Decimal-Point   Digit-Enable
+Result        Digits       Mask            Mask
+------------------------------------------------------------
+16            0x0016       0000            0011
+-5            0x0005       0000            0001
+123           0x0123       0000            0111
+-123          0x0123       0000            0111
+2.25          0x0225       0100            0111
+-2.25         0x0225       0100            0111
+0.0625        0x0062       1000            1111
+3.75          0x0375       0100            0111
+1.5           0x0015       0010            0011
+1234          0x1234       0000            1111
+-766          0x0766       0000            0111
+10000         0xEEEE       0000            1111
+-1234         0x1234       0000            1111
+0             0x0000       0000            0001
+ERROR         0xEEEE       0000            1111
+------------------------------------------------------------
+
+The regression verifies the internal formatted digit values,
+decimal-point placement and enabled digit positions.
+
+
+8. EXPRESSION STORAGE VERIFICATION
+------------------------------------------------------------
+
+Expression token width     : 5 bits
+Expression buffer width    : 160 bits
+Maximum token capacity     : 32 tokens
+Maximum token starting bit : 155
+Maximum token ending bit   : 159
+
+Verified behavior:
+
+- Correct expression token packing.
+- Correct token count progression.
+- Correct maximum-capacity token addressing.
+- Correct arithmetic operator precedence.
+- Correct parenthesized expression evaluation.
+- Correct nested parenthesis evaluation.
+- Correct expression cancellation.
+- Correct backspace operation.
+- Correct recovery following reset.
+
+Maximum expression capacity verification: PASSED
+
+
+9. TRANSACTION AND CONTROL VERIFICATION
+------------------------------------------------------------
+
+Verified behavior:
+
+- Exactly one debounced event per simulated keypress.
+- Correct numerical mode selection.
+- Correct signed-mode selection.
+- Correct expression completion signaling.
+- Correct arithmetic result validity.
+- Correct arithmetic error reporting.
+- Correct encoding error reporting.
+- Correct decimal conversion request signaling.
+- Correct decimal conversion completion signaling.
+- Correct decimal ASCII result generation.
+- Correct comparison result classification.
+- Correct LCD result character transactions.
+- Correct seven-segment formatting completion.
+- Correct negative-result indication.
+- Correct consecutive result processing.
+- No unintended repeated decimal conversion requests.
+- No unintended repeated decimal conversion completions.
+- No unintended repeated LCD result transactions.
+
+
+10. CONSECUTIVE RESULT VERIFICATION
+------------------------------------------------------------
+
+The final regression scenario verifies consecutive negative
+and positive results without resetting the device under test.
+
+First expression:
+
+Expression          : 2-125
+Numerical mode      : Signed integer
+Binary result       : 0x00000085
+Decimal result      : -123
+Seven-segment data  : 0x0123
+Negative LED15      : 1
+
+Second expression:
+
+Expression          : 2+3
+Numerical mode      : Signed integer
+Binary result       : 0x00000005
+Decimal result      : 5
+Seven-segment data  : 0x0005
+Negative LED15      : 0
+
+Verified transaction counts:
+
+Arithmetic completions : 2
+Decimal conversions    : 2
+LCD result rows        : 2
+
+Negative-result indication is correctly cleared when the
+subsequent positive result is presented.
+
+Consecutive result verification: PASSED
+
+
+11. ERROR HANDLING VERIFICATION
+------------------------------------------------------------
+
+Error condition                          Result
+------------------------------------------------------------
+Integer division by zero                 PASS
+Fractional literal in integer mode       PASS
+Unmatched parenthesis                    PASS
+Seven-segment integer capacity exceeded  PASS
+------------------------------------------------------------
+
+Arithmetic errors and display capacity limitations are
+handled according to their respective system interfaces.
+
+The seven-segment display capacity limitation does not
+invalidate an otherwise valid arithmetic result.
+
+
+12. VERIFICATION SCOPE
+------------------------------------------------------------
+
+The regression establishes functional correctness for the
+40 exercised system integration scenarios.
+
+Verification includes arithmetic results, expression storage,
+control transactions, decimal conversion, LCD character
+transactions, internal seven-segment formatting and LED15
+negative-result indication.
+
+The regression uses a behavioral matrix keypad model and
+an LCD acknowledgment model.
+
+LCD verification is performed at the character transaction
+interface rather than through independent decoding of every
+physical I2C transaction.
+
+Seven-segment verification includes internal formatted digits,
+decimal-point masks and digit-enable masks rather than
+independent verification of every physical segment waveform.
+
+The reported check count does not represent exhaustive
+verification of every possible arithmetic input.
+
+The behavioral simulation frequency is 1 MHz. Production
+timing closure at 100 MHz is established separately through
+Vivado synthesis and routed implementation reports.
+
+Physical FPGA board validation remains a separate engineering
+milestone.
+
+
+13. FINAL SIMULATION OUTPUT
+------------------------------------------------------------
+
+==================================================
+PROTEUS SYSTEM INTEGRATION VERIFICATION
+==================================================
+Numbered Tests : 40
+Passed Checks  : 2097
+Failed Checks  : 0
+Total Checks   : 2097
 SYSTEM INTEGRATION VERIFICATION PASSED
+==================================================
 
 
-VERIFICATION LIMITATIONS
+14. FINAL VERIFICATION STATUS
 ------------------------------------------------------------
-The regression establishes behavioral correctness for the
-executed system-level verification scenarios.
 
-Final timing closure at 100 MHz, physical peripheral
-operation, bitstream generation, and hardware validation
-remain outside the scope of this regression.
+System integration regression : PASSED
+Numbered test scenarios       : 40
+Total verification checks     : 2097
+Passed verification checks    : 2097
+Failed verification checks    : 0
+Verification success rate     : 100%
 
 ============================================================
 END OF REGRESSION SUMMARY
