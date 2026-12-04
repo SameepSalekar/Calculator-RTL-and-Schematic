@@ -2,7 +2,7 @@
 
 ## 1. Report provenance
 
-The existing report files in this directory are the November 29, 2026 baseline at 25 MHz until replaced with the original December 3 reports from completedProjectwTestbench.zip. The final results below were extracted from that newer archive. Do not interpret the older report files as evidence of the newer implementation.
+The December 3 bus skew, optimized DRC, routed DRC and route status reports have been transferred from the original archive. The remaining eight report files are the November 29 baseline until replaced. The final results below were extracted from the December 3 archive. Do not interpret older report files as evidence of the newer implementation.
 
 ## 2. Final implementation configuration
 
