@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #152A42
+skinparam stateBackgroundColor #F3F7FD
+skinparam stateBorderColor #758DA7
+skinparam ArrowColor #526C86
+skinparam shadowing false
+title ExpressionEvaluator
+[*] --> STATE_IDLE
+STATE_IDLE --> STATE_SCAN : valid Start
+STATE_IDLE --> STATE_ERROR : invalid Start
+STATE_SCAN --> STATE_SCAN : consume operator or parenthesis
+STATE_SCAN --> STATE_NUMBER : literal
+STATE_SCAN --> STATE_ISSUE : reduction needed
+STATE_SCAN --> STATE_COMPLETE : final value
+STATE_SCAN --> STATE_ERROR : syntax or limit error
+STATE_NUMBER --> STATE_NUMBER : collect literal
+STATE_NUMBER --> STATE_CONVERT : literal complete
+STATE_NUMBER --> STATE_ERROR : invalid literal
+STATE_CONVERT --> STATE_WAIT_CONVERSION
+STATE_WAIT_CONVERSION --> STATE_SCAN : valid conversion
+STATE_WAIT_CONVERSION --> STATE_ERROR : conversion error
+STATE_ISSUE --> STATE_WAIT_CORE : CoreStart
+STATE_ISSUE --> STATE_ERROR : invalid reduction
+STATE_WAIT_CORE --> STATE_SCAN : valid CoreDone
+STATE_WAIT_CORE --> STATE_ERROR : failed CoreDone
+STATE_COMPLETE --> STATE_IDLE : Done / ResultIsComparison = ComparisonSeen
+STATE_ERROR --> STATE_IDLE : Done / clear ResultIsComparison
+note bottom of STATE_IDLE : Reset or Clear returns here
+@enduml
