@@ -4,7 +4,7 @@
 
 ## Architecture and significance
 
-The coordinator keeps a pending update and a separate active snapshot. **ExpressionUpdate** queues a copy of the current expression row. A rising edge on **ArithmeticDone** queues the final result or error. If both events arrive in the same cycle, the final result takes priority. If more edits arrive while a row is being written, the pending slot keeps the latest update.
+The coordinator keeps a pending update and a separate active snapshot. **ExpressionUpdate** queues a copy of the current expression row. A rising edge on **ArithmeticDone** queues the final result or error. In the production top module, this event is DecimalConversionDone. The coordinator captures the 96-bit DecimalText buffer in PendingDecimalText and transfers it to ActiveDecimalText when the row starts. If both events arrive in the same cycle, the final result takes priority. If more edits arrive while a row is being written, the pending slot keeps the latest update.
 
 When the coordinator starts a row, it copies the pending update into its active registers. The active snapshot stays stable through all 20 character writes, so typing during a transfer cannot mix characters from two versions of the expression. Expression and result updates share the same cursor-address and character-write states. The active update type selects the character source.
 
@@ -43,4 +43,4 @@ For each request, the coordinator waits until **TextBusy** is low, pulses **Text
 
 While the user types (10+2)×3, the LCD shows (10+2)\*3. If a row write is already underway when the user enters 3, the coordinator finishes that write and then displays the latest pending snapshot. Spaces after the expression clear leftover characters when the user deletes a token.
 
-Pressing HASH submits the expression. Once evaluation finishes, ArithmeticDone queues the result. The coordinator moves the cursor to the start of the row and writes **RESULT: 00000024**, which is decimal 36 shown in hexadecimal.
+Pressing HASH submits the expression. Once evaluation finishes, ArithmeticDone queues the result. The coordinator moves the cursor to the start of the row and writes **RESULT: 36**, followed by spaces to fill the 20-character row.
