@@ -52,9 +52,11 @@ module ExpressionEvaluator
   output reg Done,
   output reg Error,
   output reg EncodingError,
-  output reg Overflow);
+  output reg Overflow,
+  output reg ResultIsComparison);
 
     // Evaluator State Definitions
+
     localparam [3:0] STATE_IDLE = 4'b0000;
     localparam [3:0] STATE_SCAN = 4'b0001;
     localparam [3:0] STATE_NUMBER = 4'b0010;
@@ -66,6 +68,7 @@ module ExpressionEvaluator
     localparam [3:0] STATE_ERROR = 4'b1000;
 
     // These token values match UserInterfaceController.
+
     localparam [4:0] TOKEN_DECIMAL_POINT = 5'b01010;
     localparam [4:0] TOKEN_ADD = 5'b01011;
     localparam [4:0] TOKEN_SUBTRACT = 5'b01100;
@@ -78,6 +81,7 @@ module ExpressionEvaluator
     localparam [4:0] TOKEN_SQUARE_ROOT = 5'b10011;
 
     // These operation codes match ProteusArithmeticCore.
+
     localparam [3:0] OP_ADD = 4'b0000;
     localparam [3:0] OP_SUBTRACT = 4'b0001;
     localparam [3:0] OP_COMPARE = 4'b0010;
@@ -88,6 +92,7 @@ module ExpressionEvaluator
     localparam [1:0] MODE_INTEGER = 2'b00;
     localparam [1:0] MODE_FP16 = 2'b10;
     localparam [1:0] MODE_RESERVED = 2'b11;
+
     localparam [2:0] MAX_OPERANDS = 3'b110;
     localparam [1:0] MAX_PAREN_PAIRS = 2'b11;
     localparam [5:0] MAX_TOKENS = 6'b100000;
@@ -104,6 +109,7 @@ module ExpressionEvaluator
 
     reg [15:0] ValueStack [0:5];
     reg [4:0] OperatorStack [0:31];
+
     reg [2:0] ValueCount;
     reg [5:0] OperatorCount;
     reg [2:0] OperandCount;
@@ -149,6 +155,7 @@ module ExpressionEvaluator
 
     // Each expression token occupies five bits.
     // An eight-bit offset supports all thirty-two token positions.
+
     assign TokenBitOffset = {2'b00, TokenIndex} * 8'b00000101;
     assign CurrentToken = EndOfExpression ? 5'b00000 : HeldTokens[TokenBitOffset +: 5];
 
@@ -167,17 +174,22 @@ module ExpressionEvaluator
     assign Busy = (CurrentState != STATE_IDLE);
     assign ConversionStart = (CurrentState == STATE_CONVERT) && !reset && !Clear;
     assign CoreStart = (CurrentState == STATE_ISSUE) && ReductionReady && !CoreBusy && !reset && !Clear;
+
     assign CoreOperandA = UnaryReduction ? TopValue : PreviousValue;
     assign CoreOperandB = UnaryReduction ? 16'b0 : TopValue;
 
     // Integer multiplication returns a full-width product.
+
     assign NarrowResult = CoreResult[WIDTH - 1:0];
     assign IntegerProductOverflow = (HeldNumericalMode == MODE_INTEGER) && (TopOperator == TOKEN_MULTIPLY) && (CoreResult[(2 * WIDTH) - 1:WIDTH] != {WIDTH{HeldSignedMode && NarrowResult[WIDTH - 1]}});
 
     // Keep only the operand field for chained operations.
+
     assign ReductionResult = ComparisonReduction ? {15'b0, !CoreUnordered && !CoreEqual && ((TopOperator == TOKEN_GREATER_THAN) ? CoreGreater : CoreLesser)} : ((HeldNumericalMode == MODE_FP16) ? CoreResult[15:0] : {{(16 - WIDTH){1'b0}}, NarrowResult});
 
     assign ReductionError = !CoreResultValid || CoreError || CoreOverflow || IntegerProductOverflow;
+
+    // Sequential Operand Conversion
 
     SequentialOperandEntry #(.WIDTH(WIDTH), .FRACTIONAL_BITS(FRACTIONAL_BITS))
     LiteralConverter (.clk(clk), .reset(reset), .cancel(Clear), .start(ConversionStart),
@@ -187,33 +199,47 @@ module ExpressionEvaluator
                       .valid(ConversionValid), .error(ConversionError),
                       .overflow(ConversionOverflow), .underflow(), .inexact());
 
+    // Operator Precedence
+
     function [2:0] OperatorPrecedence;
         input [4:0] OperatorToken;
         begin
             case (OperatorToken)
+
                 TOKEN_SQUARE_ROOT: OperatorPrecedence = 3'b100;
+
                 TOKEN_MULTIPLY, TOKEN_DIVIDE: OperatorPrecedence = 3'b011;
+
                 TOKEN_ADD, TOKEN_SUBTRACT: OperatorPrecedence = 3'b010;
+
                 TOKEN_GREATER_THAN, TOKEN_LESS_THAN: OperatorPrecedence = 3'b001;
+
                 default: OperatorPrecedence = 3'b000;
+
             endcase
         end
     endfunction
 
     // Decode the operator at the top of the stack.
+
     always @(*) begin
         case (TopOperator)
+
             TOKEN_ADD: CoreOperation = OP_ADD;
             TOKEN_SUBTRACT: CoreOperation = OP_SUBTRACT;
             TOKEN_MULTIPLY: CoreOperation = OP_MULTIPLY;
             TOKEN_DIVIDE: CoreOperation = OP_DIVIDE;
             TOKEN_SQUARE_ROOT: CoreOperation = OP_SQUARE_ROOT;
+
             TOKEN_GREATER_THAN, TOKEN_LESS_THAN: CoreOperation = OP_COMPARE;
+
             default: CoreOperation = OP_ADD;
+
         endcase
     end
 
     // Combinational Next-State Logic
+
     always @(*) begin
         NextState = CurrentState;
         PushOperator = 1'b0;
@@ -221,6 +247,7 @@ module ExpressionEvaluator
         BeginLiteral = 1'b0;
 
         case (CurrentState)
+
             STATE_IDLE: begin
                 if (Start) begin
                     if ((TokenCount == 6'b000000) || (TokenCount > MAX_TOKENS) || (NumericalMode == MODE_RESERVED))
@@ -246,6 +273,7 @@ module ExpressionEvaluator
                 else
                     if (ExpectOperand) begin
                         case (CurrentToken)
+
                             TOKEN_OPEN_PAREN: begin
                                 if (ParenthesisPairs == MAX_PAREN_PAIRS)
                                     NextState = STATE_ERROR;
@@ -265,6 +293,7 @@ module ExpressionEvaluator
                                 else
                                     NextState = STATE_ERROR;
                             end
+
                         endcase
                     end
                     else
@@ -340,30 +369,41 @@ module ExpressionEvaluator
             default: begin
                 NextState = STATE_IDLE;
             end
+
         endcase
     end
 
     // Sequential State and Register Updates
+
     always @(posedge clk) begin
         if (reset || Clear) begin
             CurrentState <= STATE_IDLE;
+
             HeldTokens <= {160{1'b0}};
             HeldTokenCount <= 6'b000000;
             TokenIndex <= 6'b000000;
+
             HeldNumericalMode <= MODE_INTEGER;
             HeldSignedMode <= 1'b0;
+
             ValueCount <= 3'b000;
             OperatorCount <= 6'b000000;
             OperandCount <= 3'b000;
+
             ParenthesisDepth <= 2'b00;
             ParenthesisPairs <= 2'b00;
+
             ComparisonSeen <= 1'b0;
             ExpectOperand <= 1'b1;
+
             LiteralBuffer <= 64'b0;
             LiteralLength <= 5'b00000;
             LiteralNegative <= 1'b0;
+
             Result <= {RESULT_WIDTH{1'b0}};
             ResultValid <= 1'b0;
+            ResultIsComparison <= 1'b0;
+
             Done <= 1'b0;
             Error <= 1'b0;
             EncodingError <= 1'b0;
@@ -375,21 +415,29 @@ module ExpressionEvaluator
             Done <= 1'b0;
 
             case (CurrentState)
+
                 STATE_IDLE: begin
                     if (Start) begin
                         HeldTokens <= ExpressionTokens;
                         HeldTokenCount <= TokenCount;
                         TokenIndex <= 6'b000000;
+
                         HeldNumericalMode <= NumericalMode;
                         HeldSignedMode <= SignedMode;
+
                         ValueCount <= 3'b000;
                         OperatorCount <= 6'b000000;
                         OperandCount <= 3'b000;
+
                         ParenthesisDepth <= 2'b00;
                         ParenthesisPairs <= 2'b00;
+
                         ComparisonSeen <= 1'b0;
                         ExpectOperand <= 1'b1;
+
                         ResultValid <= 1'b0;
+                        ResultIsComparison <= 1'b0;
+
                         Error <= 1'b0;
                         EncodingError <= 1'b0;
                         Overflow <= 1'b0;
@@ -431,6 +479,7 @@ module ExpressionEvaluator
                 STATE_NUMBER: begin
                     if (!EndOfExpression && NumberToken && (LiteralLength < MAX_LITERAL_TOKENS)) begin
                         // The converter reads the first digit from the low nibble.
+
                         LiteralBuffer[{LiteralLength[3:0], 2'b00} +: 4] <= CurrentToken[3:0];
                         LiteralLength <= LiteralLength + 1'b1;
                         TokenIndex <= TokenIndex + 1'b1;
@@ -461,6 +510,7 @@ module ExpressionEvaluator
                         else
                         begin
                             // Leave the input token in place until reductions finish.
+
                             OperatorCount <= OperatorCount - 1'b1;
 
                             if (UnaryReduction)
@@ -477,19 +527,25 @@ module ExpressionEvaluator
                 STATE_COMPLETE: begin
                     Result <= {{(RESULT_WIDTH - 16){1'b0}}, TopValue};
                     ResultValid <= 1'b1;
+                    ResultIsComparison <= ComparisonSeen;
+
                     Done <= 1'b1;
                 end
 
                 STATE_ERROR: begin
                     Result <= {RESULT_WIDTH{1'b0}};
                     ResultValid <= 1'b0;
+                    ResultIsComparison <= 1'b0;
+
                     Error <= 1'b1;
                     Done <= 1'b1;
                 end
 
                 default: begin
                 end
+
             endcase
         end
     end
+
 endmodule
