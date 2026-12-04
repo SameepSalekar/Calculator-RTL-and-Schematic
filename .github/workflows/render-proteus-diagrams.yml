@@ -1,0 +1,31 @@
+name: Render Proteus diagrams
+on:
+  push:
+    branches: [repository-reorganization]
+    paths: ['.github/workflows/render-proteus-diagrams.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y plantuml graphviz
+      - name: Render diagrams
+        run: |
+          set -e
+          for name in DecimalResultFormatter SevenSegmentDecimalFormatter FP16SequentialMultiplier ExpressionEvaluator LCDTransactionCoordinator; do
+            plantuml -failfast2 "FiniteStateMachine/$name/StateDiagram.puml"
+            test -s "FiniteStateMachine/$name/StateDiagram.png"
+          done
+          for name in SystemArchitecture DisplayArchitecture ExpressionProcessing FP16Datapath; do
+            plantuml -failfast2 "FinalProjectRelease/SystemArchitecture/$name.puml"
+            test -s "FinalProjectRelease/SystemArchitecture/$name.png"
+          done
+      - name: Commit rendered diagrams
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add FiniteStateMachine/*/StateDiagram.png FinalProjectRelease/SystemArchitecture/*.png
+          git diff --cached --quiet || git commit -m "Render production PlantUML diagrams"
+          git push origin HEAD:repository-reorganization
