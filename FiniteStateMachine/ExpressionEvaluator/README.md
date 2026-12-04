@@ -33,8 +33,8 @@ An expression can contain up to **six numeric literals** and **three pairs of pa
 | STATE_WAIT_CONVERSION | Valid conversion completes → STATE_SCAN<br>Conversion fails → STATE_ERROR | Push the encoded operand onto the value stack or record an encoding error. |
 | STATE_ISSUE | CoreStart asserted → STATE_WAIT_CORE<br>Required stack values unavailable → STATE_ERROR | Present the operation and operands. Wait here while the core is busy. |
 | STATE_WAIT_CORE | CoreDone with a usable result → STATE_SCAN<br>CoreDone with an error, overflow, or invalid result → STATE_ERROR | Replace the consumed stack values with the result and remove the applied operator. |
-| STATE_COMPLETE | Next rising edge → STATE_IDLE | Publish the final value with ResultValid and Done high. |
-| STATE_ERROR | Next rising edge → STATE_IDLE | Publish Error with Done high and ResultValid low. |
+| STATE_COMPLETE | Next rising edge → STATE_IDLE | Publish the final value with ResultValid and Done high, and register ResultIsComparison from ComparisonSeen. |
+| STATE_ERROR | Next rising edge → STATE_IDLE | Publish Error with Done high and ResultValid low; clear ResultIsComparison. |
 
 Synchronous **reset** or **Clear** cancels the current evaluation and returns the FSM to STATE_IDLE. STATE_WAIT_CONVERSION and STATE_WAIT_CORE hold until their respective completion signals arrive.
 
@@ -42,4 +42,4 @@ Synchronous **reset** or **Clear** cancels the current evaluation and returns th
 
 Consider **(10 + 2) × 3 > (5 + 6) × 2** in integer mode. The expression uses six numeric literals and two pairs of parentheses.
 
-The evaluator reduces the left side to 36 and the right side to 22. It then sends a single comparison request with 36 as operand A and 22 as operand B. The core asserts its Greater flag, and the evaluator converts that flag to the final value 1. STATE_COMPLETE publishes the value and pulses Done so the LCD can display the result.
+The evaluator reduces the left side to 36 and the right side to 22. It then sends a single comparison request with 36 as operand A and 22 as operand B. The core asserts its Greater flag, and the evaluator converts that flag to the final value 1. STATE_COMPLETE publishes the value and pulses Done with ResultIsComparison asserted, so the decimal formatter interprets the result as Boolean 1.
