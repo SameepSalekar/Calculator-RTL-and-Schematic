@@ -184,7 +184,7 @@ The LED indicators provide visual information concerning numerical mode selectio
 | FP16Datapath.png | Floating-point arithmetic engine structure |
 | DisplayArchitecture.png | Seven-segment, LCD, I2C, and LED architecture |
 
-Updated PlantUML sources are provided for SystemArchitecture, DisplayArchitecture, ExpressionProcessing and FP16Datapath. Existing PNG exports of those four diagrams are historical until regenerated. The other diagrams are retained. The new sources describe principal functional connections, not exhaustive netlists.
+Updated PlantUML sources are provided for SystemArchitecture, DisplayArchitecture, ExpressionProcessing and FP16Datapath. The updated PNG exports use the same base names as their PlantUML sources; older Diagram_ prefixed exports are historical. The other diagrams are retained. The new sources describe principal functional connections, not exhaustive netlists.
 
 The PNG format provides lossless image compression and preserves the visual clarity of architectural illustrations at their exported resolution.
 
