@@ -2,7 +2,7 @@
 
 ## 1. Report provenance
 
-The December 3 bus skew, optimized DRC, routed DRC and route status reports have been transferred from the original archive. The remaining eight report files are the November 29 baseline until replaced. The final results below were extracted from the December 3 archive. Do not interpret older report files as evidence of the newer implementation.
+All twelve December 3 Vivado reports in this directory have been verified against the original archive using their Git blob hashes. The final results below describe that implementation.
 
 ## 2. Final implementation configuration
 
