@@ -20,7 +20,8 @@ The architectural diagrams illustrate the structural relationships between produ
 | FPGA-level top module | Basys3_top |
 | System integration module | topModule |
 | Intended operating frequency | 100 MHz |
-| Production RTL modules | 62 |
+| Production Verilog source files | 62 |
+| Shared Verilog headers | 2 |
 | Default arithmetic width | 8 bits |
 | Default fractional width | 4 bits |
 | System result width | 32 bits |
@@ -110,7 +111,7 @@ The floating-point arithmetic engine operates on IEEE 754 binary16 numerical rep
 
 The datapath incorporates:
 
-- Floating-point addition and subtraction.
+- Clocked floating-point addition and subtraction using FP16AddSubClocked.
 - Sequential floating-point multiplication.
 - Floating-point division.
 - Floating-point square root.
@@ -121,6 +122,8 @@ The datapath incorporates:
 - Floating-point classification.
 - Normalization and rounding.
 - Special-case resolution.
+
+The sequential multiplier registers the normalized fields and rounded fields in separate states before packing the result. Its regular path uses eleven shift-and-add iterations.
 
 The floating-point architecture manages numerical representations and exceptional arithmetic conditions through dedicated processing modules.
 
@@ -142,23 +145,31 @@ The expression-processing subsystem supports:
 
 The expression evaluator communicates with the arithmetic core through dedicated request, result, and status interfaces.
 
+ResultIsComparison identifies completed Boolean comparisons so the decimal formatter interprets their results independently of the selected numerical mode.
+
 The architecture supports expressions containing up to 32 tokens, six operands, and three parenthesis pairs.
 
 ## 7. Display Architecture
 
-### 7.1 Seven-Segment Display
+### 7.1 Decimal Result Conversion
 
-The seven-segment display path incorporates numerical result formatting, digit selection, decimal-point control, and multiplexed display operation.
+DecimalResultFormatter converts the final arithmetic result into a 96-bit buffer containing twelve ASCII characters. It uses latched numerical and signed modes, comparison metadata and error status. Finite FP16 values are represented internally with 24 fractional bits; the emitted fractional text is limited by character capacity and the fractional digit limit. DecimalConversionDone triggers the downstream display paths.
 
-### 7.2 LCD Communication
+### 7.2 Seven-Segment Display
+
+The seven-segment display path incorporates numerical result formatting, digit selection, decimal-point control, and multiplexed display operation. The three-state formatter inside topModule scans the decimal ASCII buffer, publishes four digits and their masks, skips a leading minus sign, truncates excess fractional digits and displays EEEE for unsupported formats.
+
+### 7.3 LCD Communication
 
 The LCD communication architecture incorporates transaction coordination, character transmission, initialization sequencing, execution delays, and I2C communication.
 
+LCDTransactionCoordinator snapshots the decimal text on the conversion completion event and writes an eight-character RESULT: prefix (including its trailing space) followed by twelve result characters for a valid result row.
+
 The subsystem provides textual representations of mathematical expressions, arithmetic results, and error conditions.
 
-### 7.3 LED Indicators
+### 7.4 LED Indicators
 
-The LED indicators provide visual information concerning numerical mode selection, arithmetic operation selection, and system activity.
+The LED indicators provide visual information concerning numerical mode selection, arithmetic operation selection, and system activity. LED15 indicates a valid negative result; the LCD retains the negative sign.
 
 ## 8. Architectural Diagrams
 
@@ -173,7 +184,7 @@ The LED indicators provide visual information concerning numerical mode selectio
 | FP16Datapath.png | Floating-point arithmetic engine structure |
 | DisplayArchitecture.png | Seven-segment, LCD, I2C, and LED architecture |
 
-The architectural diagrams are generated using PlantUML and maintained in Portable Network Graphics (PNG) format.
+Updated PlantUML sources are provided for SystemArchitecture, DisplayArchitecture, ExpressionProcessing and FP16Datapath. Existing PNG exports of those four diagrams are historical until regenerated. The other diagrams are retained. The new sources describe principal functional connections, not exhaustive netlists.
 
 The PNG format provides lossless image compression and preserves the visual clarity of architectural illustrations at their exported resolution.
 
@@ -207,14 +218,14 @@ The integrated calculator architecture was exercised using the self-checking top
 
 | Verification metric | Result |
 |---|---:|
-| Numbered test scenarios | 21 |
-| Passed verification checks | 664 |
+| Numbered test scenarios | 40 |
+| Passed verification checks | 2097 |
 | Failed verification checks | 0 |
-| Total verification checks | 664 |
+| Total verification checks | 2097 |
 | Check success rate | 100% |
 | Behavioral regression status | PASSED |
 
-The regression verifies the exercised interactions between keypad entry, expression processing, numerical conversion, arithmetic execution, error handling, and peripheral communication.
+The regression verifies the exercised interactions between keypad entry, expression processing, numerical conversion, arithmetic execution, error handling, decimal ASCII conversion, LCD character transactions, seven-segment formatted digits and masks, and LED15 indication. The behavioral simulation uses a 1 MHz clock; it does not independently verify physical LCD/I2C signaling or physical seven-segment pin decoding.
 
 The maximum-capacity expression scenario verifies successful expression storage and evaluation across the complete 32-token expression buffer.
 
@@ -235,4 +246,4 @@ The diagrams do not represent:
 
 The architectural documentation does not independently establish timing closure at 100 MHz or successful physical hardware operation.
 
-Final synthesis, implementation, timing analysis, and hardware validation remain separate engineering verification activities.
+Implementation timing is documented separately in the Reports directory. Physical board validation remains a separate activity.
