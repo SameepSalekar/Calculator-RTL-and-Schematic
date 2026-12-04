@@ -1,0 +1,19 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #152A42
+skinparam stateBackgroundColor #F3F7FD
+skinparam stateBorderColor #758DA7
+skinparam ArrowColor #526C86
+skinparam shadowing false
+title FP16SequentialMultiplier
+[*] --> STATE_IDLE
+STATE_IDLE --> STATE_IDLE : START and special case / DONE
+STATE_IDLE --> STATE_MULTIPLY : START and regular operands / BUSY
+STATE_MULTIPLY --> STATE_MULTIPLY : more significand bits
+STATE_MULTIPLY --> STATE_NORMALIZE : final iteration
+STATE_NORMALIZE --> STATE_ROUND : register normalized fields
+STATE_ROUND --> STATE_PACK : register rounded fields
+STATE_PACK --> STATE_IDLE : publish result / DONE
+note bottom of STATE_IDLE : Reset returns here from any state
+@enduml
