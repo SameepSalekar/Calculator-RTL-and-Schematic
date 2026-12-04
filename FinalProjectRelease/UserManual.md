@@ -633,58 +633,29 @@ Leading zeros do not change the mathematical value of the numerical operands.
 
 ### 12.1 Seven-Segment Display
 
-The onboard four-digit seven-segment display provides a numerical representation of the arithmetic result.
-
-The display circuitry incorporates numerical formatting, digit selection, segment decoding, decimal-point control, and multiplexed display operation.
-
-The physical display contains four digit positions and therefore cannot simultaneously present every digit of an arbitrary 32-bit result.
-
-The displayed representation depends on the numerical mode and the implemented display formatting logic.
+The four-digit display presents the decimal magnitude. A leading negative sign does not consume a digit; LED15 indicates a valid negative result. Decimal points do not consume a digit position. Extra fractional digits are truncated, not rounded. More than four integer digits or an unsupported format produces EEEE.
 
 ### 12.2 LCD Display
 
-The external LCD provides textual information associated with mathematical expression entry and arithmetic execution.
+The LCD displays the entered expression and a final result row containing the eight-character RESULT: prefix (including its trailing space) and twelve ASCII result characters. The LCD retains the negative sign. The formatter limits fractional output to six digits or the available text capacity. Small nonzero FP16 magnitudes below approximately 0.001 use scientific notation. The formatter supports NaN, INF and -INF text when such encodings reach it without an arithmetic error.
 
-The LCD communication architecture supports:
+### 12.3 Display Examples
 
-- Mathematical expression presentation.
-- Arithmetic result presentation.
-- Error indication.
-- LCD initialization.
-- Command transmission.
-- Character transmission.
+| Mode | Expression | LCD result text | Seven-segment | LED15 |
+|---|---|---|---|---|
+| Integer | 12 + 4 | 16 | 16 | Off |
+| Signed integer | -7 + 2 | -5 | 5 | On |
+| Fixed-point | 1.5 + 0.75 | 2.25 | 2.25 | Off |
+| Fixed-point | 0.0625 + 0 | 0.0625 | 0.062 | Off |
+| FP16 | 0 - 1234 | -1234 | 1234 | On |
+| FP16 | 10000 + 0 | 10000 | EEEE | Off |
+| FP16 | 2.5 > 1.5 | 1 | 1 | Off |
 
-The LCD transaction coordinator processes twenty character positions per row.
-
-The LCD communicates with the FPGA through the I2C interface.
-
-### 12.3 Hexadecimal Result Representation
-
-The LCD result interface can present arithmetic results using an eight-digit hexadecimal representation.
-
-For example, the integer result 16 can be represented as:
-
-    RESULT: 00000010
-
-The displayed hexadecimal value represents the underlying digital arithmetic result.
-
-The interpretation of that value depends on the selected numerical mode.
-
-| Numerical Mode | Mathematical Result | Encoded Result |
-|---|---:|---|
-| Integer | 4 | 00000004 |
-| Fixed-Point | 4.0 | 00000040 |
-| Floating-Point | 4.0 | 00004400 |
-
-Although the mathematical values are equivalent, their digital encodings are different.
+Hexadecimal encodings in the worked examples describe internal arithmetic data, not the LCD output. Integer and fixed-point decimal conversion uses the low eight result bits; wider internal arithmetic results are not universally supported by the display formatter.
 
 ### 12.4 LED Indicators
 
-The onboard LED array provides visual information associated with numerical mode selection, arithmetic operation selection, and system status.
-
-The ModeOperationIndicators module determines the LED output patterns.
-
-The exact LED assignments are defined by the production RTL and the final board-specific constraint configuration.
+ModeOperationIndicators provides mode, operation and system status indications. LED15 is the negative-result indicator; LED1 indicates fixed-point mode.
 
 ## 13. Error Handling
 
@@ -769,7 +740,7 @@ If an error occurs:
 | Expression disappears | Physical * key was pressed | Re-enter the expression and use D 3 for multiplication |
 | Fractional operand produces an error | Integer mode is selected | Select Fixed-Point or Floating-Point Mode |
 | Negative operand is not interpreted correctly | Signed mode configuration is inappropriate | Review the signed mode switch setting |
-| Unexpected hexadecimal result | Result encoding differs from its decimal interpretation | Interpret the result according to the selected numerical mode |
+| EEEE on seven-segment display | Result cannot fit or format is unsupported | Read the LCD result or error text |
 | Expression produces an error | Invalid syntax or unmatched parentheses | Review and correct the expression |
 | Division produces an error | Divisor is zero | Enter a valid nonzero divisor |
 | LCD does not initialize | Communication, wiring, power, or initialization issue | Verify electrical compatibility, wiring, constraints, and LCD initialization |
@@ -805,10 +776,10 @@ The integrated calculator was exercised using the self-checking topModule_TB beh
 
 | Verification Metric | Result |
 |---|---:|
-| Numbered Test Scenarios | 21 |
-| Passed Verification Checks | 664 |
+| Numbered Test Scenarios | 40 |
+| Passed Verification Checks | 2097 |
 | Failed Verification Checks | 0 |
-| Total Verification Checks | 664 |
+| Total Verification Checks | 2097 |
 | Check Success Rate | 100% |
 | Behavioral Regression Status | PASSED |
 
@@ -835,30 +806,21 @@ The regression exercises:
 
 The behavioral testbench uses simulated keypad input and modeled I2C acknowledgment behavior.
 
-Successful behavioral verification does not independently establish physical keypad operation, complete LCD character correctness, electrical compatibility, or hardware timing closure.
+Successful behavioral verification does not independently establish physical keypad operation, physical LCD/I2C signaling, physical seven-segment pin decoding, electrical compatibility, or hardware timing closure. The regression additionally checks decimal ASCII, LCD character transactions, formatted seven-segment digits and masks, and LED15.
 
 ## 17. Hardware Deployment Status
 
 | Deployment Activity | Status |
 |---|---|
-| Production RTL Documentation | COMPLETED |
-| System-Level Behavioral Verification | PASSED |
-| System Architecture Documentation | COMPLETED |
-| Archived Synthesis | COMPLETED |
-| Archived Implementation | COMPLETED |
-| Archived 25 MHz Timing Analysis | PASSED |
-| Final Board-Specific Constraints | PENDING |
-| Final Production RTL Synthesis | PENDING |
-| Final 100 MHz Implementation | PENDING |
-| Final 100 MHz Timing Closure | PENDING |
-| Hardware-Ready Bitstream | PENDING |
-| Physical Hardware Demonstration | PENDING |
+| Production RTL documentation | Completed |
+| System behavioral regression | Passed |
+| Final 100 MHz implementation | Reported complete |
+| Specified 100 MHz timing constraints | Reported met |
+| External timing coverage | Incomplete |
+| Hardware-ready bitstream verification | Pending |
+| Physical hardware demonstration | Pending |
 
-The archived implementation reports provide an engineering baseline for the calculator architecture.
-
-The archived timing results do not establish timing closure for the final production RTL at the intended 100 MHz operating frequency.
-
-Physical deployment requires completion of the outstanding implementation and hardware verification activities.
+The December 3 implementation results are summarized in Reports/README.md. The original final report files still need to replace the older repository baseline. Physical operation has not been independently validated.
 
 ## 18. Conclusion
 
