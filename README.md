@@ -27,7 +27,7 @@ Proteus is a Verilog RTL calculator targeting the Digilent Basys 3 Artix-7 FPGA.
 | Post-placement LUTs | 6619 / 20800 (31.82%) |
 | Post-placement registers | 3695 / 41600 (8.88%) |
 
-The behavioral results are recorded in FinalProjectRelease/SimulationResults/RegressionSummary.txt. The December 3 implementation results are summarized in FinalProjectRelease/Reports/README.md; four original final Vivado reports have been transferred; eight baseline report files still need replacement. Timing closure applies to the specified constraints, not complete external I/O timing coverage.
+The behavioral results are recorded in FinalProjectRelease/SimulationResults/RegressionSummary.txt. The December 3 implementation results are summarized in FinalProjectRelease/Reports/README.md; all twelve original final Vivado reports are present and verified against the original archive. Timing closure applies to the specified constraints, not complete external I/O timing coverage.
 
 ## Repository organization
 
