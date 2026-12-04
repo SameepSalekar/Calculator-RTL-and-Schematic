@@ -12,6 +12,6 @@ State diagrams and design notes for the controllers in the Proteus FPGA calculat
 | ExpressionEvaluator | 9 | Expression reduction and comparison classification |
 | LCDTransactionCoordinator | 12 | LCD initialization and expression or decimal result row transactions |
 
-The StateDiagram.puml files in these five directories describe the updated production controllers. Existing PNG diagrams in these directories are historical until regenerated from the new sources. Other controller documentation is retained.
+The StateDiagram.puml files in these five directories describe the updated production controllers. The updated PNG exports are StateDiagram.png in each of these five directories. Older differently named PNGs are historical. Other controller documentation is retained.
 
 FinalProjectRelease/RTL contains the authoritative production implementation. Standalone development and verification artifacts elsewhere in the repository are preserved.
